@@ -1,0 +1,45 @@
+{
+  "id": "study-t06",
+  "number": 6,
+  "template": "T06",
+  "difficulty": 3,
+  "environment": "alpine",
+  "platforms": [
+    { "id": "launch", "ledge": "left", "x": 0, "y": 373, "width": 204, "height": 24, "angle": 0, "optional": false },
+    { "id": "divider", "x": 527, "y": 327, "width": 228, "height": 74, "angle": -0.945, "optional": true },
+    { "id": "finish", "ledge": "right", "x": 1144, "y": 393, "width": 136, "height": 24, "angle": 0, "optional": false }
+  ],
+  "design": {
+    "name": "Over or Under",
+    "difficultyRange": [2, 5],
+    "plannedCount": 10,
+    "challenge": "A tilted stone splits the center into a high line and a low line.",
+    "decision": "Spend speed climbing to the top or dive below the lower corner and carry speed up the exit.",
+    "adjust": {
+      "dividerCenterX": [550, 735],
+      "dividerLengthPx": [170, 245],
+      "tiltMagnitudeRad": [0.65, 1.18]
+    },
+    "variations": [
+      "Reverse the tilt",
+      "Shift the obstacle toward the exit",
+      "Trade upper clearance for lower clearance"
+    ],
+    "compatible": [
+      "Climbing",
+      "Helmet clearance",
+      "Alternative routes"
+    ],
+    "alternatives": [
+      "Early climb and high crossing",
+      "Deep sweeping underpass"
+    ],
+    "failures": [
+      "Rolling back before the high lip",
+      "Clipping the lower tip",
+      "Exiting the dip too steeply"
+    ],
+    "avoidRepeat": "Alternate which path is shorter. Retain open space on both sides and test both branches before campaign release.",
+    "revision": 2
+  }
+}

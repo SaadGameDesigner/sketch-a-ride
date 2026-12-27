@@ -1,0 +1,57 @@
+{
+  "id": "study-t10",
+  "number": 10,
+  "template": "T10",
+  "difficulty": 5,
+  "environment": "alpine",
+  "platforms": [
+    { "id": "launch", "ledge": "left", "x": 0, "y": 289, "width": 204, "height": 24, "angle": 0, "optional": false },
+    { "id": "roof", "x": 606, "y": 300, "width": 221, "height": 32, "angle": -0.18, "optional": true },
+    { "id": "finish", "ledge": "right", "x": 1144, "y": 242, "width": 136, "height": 24, "angle": 0, "optional": false }
+  ],
+  "curves": [
+    {
+      "id": "entry-scoop",
+      "start": { "x": 311, "y": 355 },
+      "control": { "x": 414, "y": 487 },
+      "end": { "x": 579, "y": 462 },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "design": {
+    "name": "Master Challenge",
+    "difficultyRange": [4, 5],
+    "plannedCount": 10,
+    "challenge": "Use the curved descent to keep enough speed for an elevated finish beyond the offset ceiling.",
+    "decision": "How soon can the bike start climbing while the helmet still clears the overhead stone?",
+    "adjust": {
+      "roofEndX": [741, 850],
+      "valleyY": [431, 506],
+      "roofTiltRad": [-0.24, 0.04],
+      "exitRisePx": [135, 225]
+    },
+    "variations": [
+      "Longer ceiling",
+      "Late recovery climb",
+      "Shallower approach and higher finish"
+    ],
+    "compatible": [
+      "Clearance",
+      "Momentum",
+      "Uphill drive"
+    ],
+    "alternatives": [
+      "A low sweeping climb",
+      "Clear the ceiling from above",
+      "Cut across the descent and take a later dip"
+    ],
+    "failures": [
+      "Helmet strikes the near edge",
+      "Early rise catches the corner",
+      "Slow exit stalls on the ascent"
+    ],
+    "avoidRepeat": "Change the order of two or three learned skills. Never add clutter or require a new mechanic to raise difficulty.",
+    "revision": 2
+  }
+}

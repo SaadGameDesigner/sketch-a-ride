@@ -1,0 +1,55 @@
+{
+  "id": "study-t03",
+  "number": 3,
+  "template": "T03",
+  "difficulty": 2,
+  "environment": "alpine",
+  "platforms": [
+    { "id": "launch", "ledge": "left", "x": 0, "y": 235, "width": 204, "height": 24, "angle": 0, "optional": false },
+    { "id": "finish", "ledge": "right", "x": 1144, "y": 501, "width": 136, "height": 24, "angle": 0, "optional": false }
+  ],
+  "curves": [
+    {
+      "id": "catch",
+      "start": { "x": 555, "y": 385 },
+      "control": { "x": 692, "y": 557 },
+      "end": { "x": 900, "y": 492 },
+      "thickness": 23,
+      "optional": true
+    }
+  ],
+  "design": {
+    "name": "Free Fall",
+    "difficultyRange": [2, 4],
+    "plannedCount": 8,
+    "challenge": "Manage a 266 px drop using a broad receiving scoop or a longer, shallow approach.",
+    "decision": "Start braking the fall early with a long curve or commit to a shorter drop onto the catch slope.",
+    "adjust": {
+      "dropPx": [210, 305],
+      "catchStartX": [495, 630],
+      "catchWidthPx": [290, 400],
+      "exitLiftPx": [12, 38]
+    },
+    "variations": [
+      "Lengthen the fall",
+      "Flatten the catch",
+      "Raise the end of the scoop"
+    ],
+    "compatible": [
+      "Gravity",
+      "Suspension",
+      "Free flight"
+    ],
+    "alternatives": [
+      "Continuous shallow descent",
+      "Coast off the first lip and catch the bike below"
+    ],
+    "failures": [
+      "Heavy impact on a flat catch",
+      "Nose-first landing",
+      "Overshooting the far wall"
+    ],
+    "avoidRepeat": "Alternate free-air distance and landing direction. Preserve open space directly below the takeoff.",
+    "revision": 2
+  }
+}

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { Game } from '../../src/core/game'
-import { one } from '../../src/levels/one'
+import { migrated as one } from '../../src/levels/catalog'
 import { a, b, gaps } from '../routes'
 
 function session() {

@@ -3,7 +3,7 @@ import { ink, paper, HEIGHT, WIDTH, tuning, red } from '../core/config'
 import { clamp, distance, point as p, type Point } from '../core/math'
 import { pose } from '../character/pose'
 import { cyclist } from './cyclist'
-import { landscape } from './landscape'
+import { landscape, loadEnvironment } from './landscape'
 import { clipEntrance, paintPortal, portalFrame } from './portals'
 import { line, oval, path, type Pen } from './pen'
 
@@ -125,12 +125,28 @@ export class Scene {
   private dx = 0
   private dy = 0
   private resolution = 1
+  private art?: HTMLImageElement
   constructor(
     private canvas: HTMLCanvasElement,
     private game: Game,
   ) {
     this.c = canvas.getContext('2d', { alpha: false })!
+    this.setGame(game)
+  }
+  get environmentReady() {
+    return !!this.art
+  }
+  setGame(game: Game) {
+    this.game = game
+    this.art = undefined
     this.resize()
+    loadEnvironment(game.level.environment)
+      .then((image) => {
+        if (this.game !== game) return
+        this.art = image
+        this.paintBackground()
+      })
+      .catch((error) => console.error('Failed to load environment', game.level.environment, error))
   }
   resize() {
     const w = this.canvas.clientWidth,
@@ -142,11 +158,16 @@ export class Scene {
     const r = (this.resolution = Math.min(devicePixelRatio, 2, Math.sqrt(9000000 / (w * h))))
     this.back.width = this.canvas.width = Math.round(w * r)
     this.back.height = this.canvas.height = Math.round(h * r)
+    this.paintBackground()
+    this.c.lineJoin = this.c.lineCap = 'round'
+  }
+  private paintBackground() {
+    const s = this.scale,
+      r = this.resolution
     const bg = this.back.getContext('2d', { alpha: false })!
     bg.setTransform(s * r, 0, 0, s * r, this.dx * r, this.dy * r)
     bg.lineJoin = bg.lineCap = 'round'
-    landscape(bg, this.game.level, this.dx / s + 2, this.dy / s + 2)
-    this.c.lineJoin = this.c.lineCap = 'round'
+    landscape(bg, this.game.level, this.dx / s, this.dy / s, this.art)
   }
   pointer(e: PointerEvent): Point {
     const rect = this.canvas.getBoundingClientRect()
@@ -169,11 +190,25 @@ export class Scene {
     const goal = portalFrame(level.goal, 'goal', t, won ? t - g.wonAt : -1)
     paintPortal(c, start)
     paintPortal(c, goal)
+    // Review art only. No trigger, teleport, or change to the victory check.
+    if (import.meta.env.DEV && level.templatePreview && level.objectives?.checkpoints) {
+      const violet = { rim: '#8746d5', light: '#c494ff', edge: '#603297', wash: '#ac7bef' }
+      for (const gate of level.objectives.checkpoints) {
+        const frame = portalFrame(gate, 'goal', t, -1)
+        paintPortal(c, frame, false, violet)
+        paintPortal(c, frame, true, violet)
+      }
+    }
+    // A fine paper edge separates ink from dark trees, lake water and rooftops.
+    const halo = level.environment === 'moonlit' ? '#fffaf0df' : '#fffaf0b0'
+    for (const road of book.roads) path(c, road, tuning.inkWidth + 2.6, halo)
+    const preview = book.drawing ? book.preview : undefined
+    if (preview) path(c, preview, tuning.inkWidth + 2.6, halo)
     for (const [i, road] of book.roads.entries()) {
       if (book.selected === i) path(c, road, 10, '#38bcd955')
       path(c, road, tuning.inkWidth)
     }
-    if (book.drawing) path(c, book.preview, tuning.inkWidth)
+    if (preview) path(c, preview, tuning.inkWidth)
     for (const m of level.markers) {
       const hot = g.hover && distance(m, g.hover) < tuning.hover && !ride
       if (hot) oval(c, m.x, m.y, 12, 12, '#26b9ca32')

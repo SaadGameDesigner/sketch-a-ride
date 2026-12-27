@@ -16,6 +16,7 @@ import {
   valley,
 } from '../routes'
 import { point as p, type Point } from '../../src/core/math'
+import { catalog } from '../../src/levels/catalog'
 
 declare global {
   interface Window {
@@ -65,7 +66,8 @@ async function checkPencil(page: Page) {
   expect(cursor).toEqual({ hotspot: '2 29, auto', width: 32, height: 32 })
 }
 async function open(page: Page) {
-  await page.goto('/')
+  // These physics fixtures target the original two-block layout.
+  await page.goto('/?preview=3')
   await page.waitForFunction(() => !!window.__rideQA && window.__rideQA().state === 'ready')
   await page.evaluate(() => document.fonts.ready)
 }
@@ -388,8 +390,8 @@ test('26–28 | preview runs the built game without a test interface or external
   await page.goto('http://127.0.0.1:4180/')
   expect(await page.evaluate(() => typeof window.__rideQA)).toBe('undefined')
   await checkPencil(page)
-  await expect(page.locator('.top button')).toHaveCount(1)
-  await draw(page, gaps)
+  await expect(page.locator('.top button')).toHaveCount(2)
+  await draw(page, [catalog[0].markers])
   await start(page, 'Ride')
   await expect(page.getByRole('button', { name: 'Replay' })).toBeVisible()
   expect(

@@ -1,0 +1,54 @@
+{
+  "id": "study-t02",
+  "number": 2,
+  "template": "T02",
+  "difficulty": 3,
+  "environment": "alpine",
+  "platforms": [
+    { "id": "launch", "ledge": "left", "x": 0, "y": 467, "width": 204, "height": 24, "angle": 0, "optional": false },
+    { "id": "finish", "ledge": "right", "x": 1144, "y": 225, "width": 136, "height": 24, "angle": 0, "optional": false }
+  ],
+  "curves": [
+    {
+      "id": "upturn",
+      "start": { "x": 673, "y": 338 },
+      "control": { "x": 777, "y": 356 },
+      "end": { "x": 896, "y": 268 },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "design": {
+    "name": "Mountain Climb",
+    "difficultyRange": [2, 4],
+    "plannedCount": 9,
+    "challenge": "Gain 242 px of height while retaining enough speed for the upturned lip.",
+    "decision": "Climb early onto the sloped shelf or use more distance to build speed before gaining height.",
+    "adjust": {
+      "finishRisePx": [175, 270],
+      "lipStartX": [600, 750],
+      "lipRisePx": [46, 90],
+      "entryDipPx": [0, 90]
+    },
+    "variations": [
+      "Move the steep pitch to the end",
+      "Give the rider a short flat rest",
+      "Begin with a dip"
+    ],
+    "compatible": [
+      "Ground drive",
+      "Momentum",
+      "Optional rests"
+    ],
+    "alternatives": [
+      "Build momentum in the open first half",
+      "Ease into a long climb above the lip"
+    ],
+    "failures": [
+      "Rollback",
+      "Front tire catches the uphill end of a road"
+    ],
+    "avoidRepeat": "Swap which pitch is steeper and move the resting point. Reject a shelf that never interrupts a straight ramp.",
+    "revision": 2
+  }
+}

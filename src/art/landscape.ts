@@ -1,57 +1,109 @@
-import { ink, paper, WIDTH } from '../core/config'
-import { courses } from '../levels/stone'
-import type { Level, Portal } from '../levels/one'
-import { line, oval, shape, random, type Pen } from './pen'
+import { ink, paper, WIDTH, HEIGHT } from '../core/config'
+import { between, distance } from '../core/math'
+import { center, courses, type BrickMesh } from '../levels/stone'
+import type { Level, Portal, Environment } from '../levels/level'
+import { line, oval, shape, path, random, type Pen } from './pen'
+import alpine from './environments/01-alpine.webp'
+import rooftops from './environments/02-rooftops.webp'
+import pine from './environments/03-pine-forest.webp'
+import desert from './environments/04-canyons.webp'
+import moonlit from './environments/05-moonlit.webp'
 
-function mountains(c: Pen) {
-  const wash = 'rgba(133,175,182,.09)',
-    edge = 'rgba(111,158,170,.26)'
-  shape(c, 'M130 746 L271 612 L319 639 L349 649 L394 637 L448 677 L510 740Z', wash, 1.6, edge)
-  shape(c, 'M143 731 L269 640 L321 669 L393 696 L473 730Z', wash)
-  shape(c, 'M271 612 l-8 17 14 10 M271 612 l16 18', '', 1.1, edge)
-  shape(
-    c,
-    'M754 746 L809 663 L846 627 L889 646 L937 628 L990 598 L1039 621 L1130 656 L1220 748Z',
-    wash,
-    1.6,
-    edge,
-  )
-  shape(c, 'M849 737 L944 660 L1021 636 L1142 670 L1154 742Z', wash)
-  shape(c, 'M990 598 l-11 22 15 10 M990 598 l14 21', '', 1.1, edge)
-  const rand = random(94)
-  for (const side of [0, 1]) {
-    for (let i = 0; i < 24; i++) {
-      const x = side ? 906 + rand() * 183 : 190 + rand() * 233
-      const y = side
-        ? 690 + Math.sin(x / 24) * 10 + rand() * 9
-        : 690 + Math.cos(x / 27) * 9 + rand() * 10
-      const h = 7 + rand() * 16
-      c.save()
-      c.translate(x, y)
-      c.scale(h / 20, h / 20)
-      c.globalAlpha = 0.08 + rand() * 0.09
-      shape(c, 'M0 -20 L-3 -12 H-1.7 L-5 -6 H-2.8 L-6 0 H6 L2.8 -6 H5 L1.7 -12 H3Z', '#508c92')
-      line(c, [0, -5, 0, 4], 1.8, '#508c92')
-      c.restore()
-    }
-  }
-  for (const [x, y, s] of [
-    [1111, 96, 1],
-    [1073, 112, 0.82],
-    [1151, 123, 0.69],
-  ]) {
+const sources = { alpine, rooftops, pine, desert, moonlit }
+const cache = new Map<Environment, Promise<HTMLImageElement>>()
+export function loadEnvironment(id: Environment) {
+  const cached = cache.get(id)
+  if (cached) return cached
+  const image = new Image()
+  image.src = sources[id]
+  const ready = image.decode().then(() => image)
+  cache.set(id, ready)
+  return ready
+}
+
+// Fit the scene height, not the window width. Mirror the sides into any
+// spare horizontal space, keeping the central composition and horizon intact.
+function scenery(c: Pen, image: HTMLImageElement, margin: number, vertical: number) {
+  const h = HEIGHT + 2 * vertical
+  const w = (h * image.naturalWidth) / image.naturalHeight
+  const extra = Math.max(0, Math.ceil((WIDTH + 2 * margin - w) / 2 / w))
+  for (let i = -extra; i <= extra; i++) {
     c.save()
-    c.translate(x, y)
-    c.scale(s, s)
-    shape(c, 'M-12 1 Q-4 -3 0 6 Q4 -3 12 1', '', 1.8, ink)
+    c.translate(WIDTH / 2 + i * w, HEIGHT + vertical)
+    if (i % 2) c.scale(-1, 1)
+    c.drawImage(image, -w / 2 - 0.4, -h, w + 0.8, h)
     c.restore()
   }
 }
+
+const colors = ['#cdd6e0', '#dbe1e9', '#d5dce5', '#cbd4df', '#dce2e9', '#d6dde5']
+
+function curvedStone(c: Pen, { top, bottom, outline }: BrickMesh) {
+  c.save()
+  const closed = [...outline, outline[0]]
+  c.save()
+  c.translate(0, 3)
+  path(c, closed, 2, '#17253a18')
+  c.restore()
+  path(c, closed, 1.9)
+  c.fillStyle = colors[1]
+  c.fill()
+
+  // Choose keystones by distance along the riding surface. A seam always
+  // follows the normal to the matching sample on the bottom edge.
+  const run = [0]
+  for (let i = 1; i < top.length; i++) run.push(run[i - 1] + distance(top[i - 1], top[i]))
+  const length = run.at(-1)!
+  const count = Math.max(1, Math.round(length / 44))
+  let start = 0
+  for (let j = 1; j <= count; j++) {
+    let end = start + 1
+    while (end < top.length - 1 && (run[end] + run[end + 1]) / 2 < (length * j) / count) end++
+    const section = [...top.slice(start, end + 1), ...bottom.slice(start, end + 1).reverse()]
+    c.beginPath()
+    for (const q of section) c.lineTo(q.x, q.y)
+    c.closePath()
+    c.fillStyle = colors[(j + 1) % colors.length]
+    c.fill()
+    if (j < count) path(c, [top[end], bottom[end]], 1.55, '#283a51')
+    if (j % 2 || j === count) {
+      const i = Math.round((start + end) / 2)
+      const pos = between(top[i], bottom[i], j % 3 ? 0.62 : 0.35)
+      c.save()
+      c.translate(pos.x, pos.y)
+      c.rotate(Math.atan2(top[i].x - bottom[i].x, bottom[i].y - top[i].y))
+      for (let k = -1; k <= 1; k++) line(c, [k * 3.5 - 2, 3, k * 3.5 + 2, -3], 1, '#35496367')
+      c.restore()
+    }
+    start = end
+  }
+  path(
+    c,
+    top.map((q, i) => between(q, bottom[i], 0.1)),
+    1.45,
+    '#ffffff90',
+  )
+  path(
+    c,
+    bottom.map((q, i) => between(q, top[i], 0.11)),
+    2,
+    '#31456217',
+  )
+  path(c, closed, 1.9)
+  c.restore()
+}
+
 function stones(c: Pen, level: Level, margin: number) {
   const rnd = random(571)
-  const colors = ['#cdd6e0', '#dbe1e9', '#d5dce5', '#cbd4df', '#dce2e9', '#d6dde5']
   for (const block of level.platforms) {
     const wall = block.wall
+    c.save()
+    if (block.angle) {
+      const pivot = center(block)
+      c.translate(pivot.x, pivot.y)
+      c.rotate(block.angle)
+      c.translate(-pivot.x, -pivot.y)
+    }
     for (const [i, row] of courses(block).entries()) {
       const { y, height: h } = row
       const left = wall === 'left' ? -margin : row.x
@@ -61,7 +113,7 @@ function stones(c: Pen, level: Level, margin: number) {
       c.fillRect(left, y + 3, right - left, h + 1)
       const seams = [left]
       if (!cap) {
-        const stride = wall ? 92 : row.width / 3
+        const stride = wall ? 92 : row.width / (block.ledge ? Math.round(row.width / 46) : 3)
         const first =
           wall === 'left' ? (i % 2 === 0 ? 48 : 92) : wall === 'right' ? (i % 2 === 0 ? 66 : 92) : stride
         for (let x = row.x + first; x < right - 24; x += stride) seams.push(x)
@@ -92,14 +144,16 @@ function stones(c: Pen, level: Level, margin: number) {
       c.lineWidth = wall ? 1.65 : 1.9
       c.strokeRect(left, y, right - left, h)
     }
+    c.restore()
   }
 }
-function flag(c: Pen, goal: Portal) {
+function flag(c: Pen, goal: Portal, floating: boolean) {
   c.save()
-  c.translate(goal.x + 42, goal.y + 68)
+  c.translate(goal.x + (floating ? 40 : 42), goal.y + (floating ? goal.ry : 68))
   line(c, [0, 0, 10, -76], 2.6)
   oval(c, 10, -76, 3.2, 3.2, paper, 2.5)
   c.translate(9, -70)
+  if (floating) c.scale(0.92, 1)
   c.rotate(0.13)
   const wave = (col: number, row: number) => 5 * Math.sin(col * 1.3 + 1.1) * 0.25 + row * 9.5
   for (let i = 0; i < 4; i++)
@@ -144,20 +198,34 @@ function flag(c: Pen, goal: Portal) {
   )
   c.restore()
 }
-export function landscape(c: Pen, level: Level, margin: number, vertical: number) {
-  const rand = random(776)
+export function landscape(
+  c: Pen,
+  level: Level,
+  margin: number,
+  vertical: number,
+  image?: HTMLImageElement,
+) {
   c.fillStyle = paper
-  c.fillRect(-margin, -vertical, 1280 + 2 * margin, 720 + 2 * vertical)
-  for (let y = -Math.ceil(vertical / 24) * 24; y < 720 + vertical; y += 24) {
-    for (let x = -Math.ceil(margin / 24) * 24; x < 1280 + margin; x += 24) {
-      oval(c, x + 4, y + 4, 0.86, 0.86, 'rgba(91,112,132,' + (0.035 + rand() * 0.052) + ')')
-      for (let i = 0; i < 15; i++) {
-        c.fillStyle = rand() < 0.5 ? '#b9906809' : '#ffffff40'
-        c.fillRect(x + rand() * 24, y + rand() * 24, rand() * 1.35, 0.7)
-      }
+  c.fillRect(-margin, -vertical, WIDTH + 2 * margin, HEIGHT + 2 * vertical)
+  if (image) scenery(c, image, margin, vertical)
+  if (level.environment !== 'moonlit') {
+    for (const [x, y, s] of [
+      [1044, 82, 1],
+      [1003, 106, 0.82],
+      [1084, 103, 0.7],
+    ]) {
+      c.save()
+      c.translate(x, y)
+      c.scale(s, s)
+      shape(c, 'M-12 1 Q-4 -3 0 6 Q4 -3 12 1', '', 1.8, ink)
+      c.restore()
     }
   }
-  mountains(c)
   stones(c, level, margin)
-  flag(c, level.goal)
+  for (const mesh of level.meshes) curvedStone(c, mesh)
+  flag(
+    c,
+    level.goal,
+    level.platforms.some((b) => b.ledge === 'right'),
+  )
 }

@@ -1,0 +1,55 @@
+{
+  "id": "study-t05",
+  "number": 5,
+  "template": "T05",
+  "difficulty": 3,
+  "environment": "alpine",
+  "platforms": [
+    { "id": "launch", "ledge": "left", "x": 0, "y": 392, "width": 204, "height": 24, "angle": 0, "optional": false },
+    { "id": "finish", "ledge": "right", "x": 1144, "y": 332, "width": 136, "height": 24, "angle": 0, "optional": false }
+  ],
+  "curves": [
+    {
+      "id": "canopy",
+      "start": { "x": 441, "y": 342 },
+      "control": { "x": 632, "y": 166 },
+      "end": { "x": 858, "y": 335 },
+      "thickness": 25,
+      "optional": true
+    }
+  ],
+  "design": {
+    "name": "Mind Your Head",
+    "difficultyRange": [2, 4],
+    "plannedCount": 10,
+    "challenge": "Leave room for the helmet under both tips of a hollow stone canopy.",
+    "decision": "Stay low until the trailing edge clears or take a higher arch over the canopy.",
+    "adjust": {
+      "roofWidthPx": [330, 465],
+      "archRisePx": [45, 100],
+      "exitRisePx": [0, 85]
+    },
+    "variations": [
+      "Lower the entry",
+      "Move the crown off center",
+      "Elevate the exit"
+    ],
+    "compatible": [
+      "Helmet collision",
+      "Solid curved undersides",
+      "Free drawing"
+    ],
+    "alternatives": [
+      "A level underpass",
+      "A deep dip with a long run-out",
+      "An upper bypass"
+    ],
+    "failures": [
+      "Rising a wheelbase too soon",
+      "Hitting the near corner",
+      "Unstable approach to the floor"
+    ],
+    "avoidRepeat": "Alternate entry and exit pinch points. Keep enough room for the 98 px rider plus pitch and suspension. Never vary the rider collider.",
+    "revision": 2
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "study-t07",
+  "number": 7,
+  "template": "T07",
+  "difficulty": 3,
+  "environment": "alpine",
+  "platforms": [
+    { "id": "launch", "ledge": "left", "x": 0, "y": 269, "width": 204, "height": 24, "angle": 0, "optional": false },
+    { "id": "finish", "ledge": "right", "x": 1144, "y": 252, "width": 136, "height": 24, "angle": 0, "optional": false }
+  ],
+  "curves": [
+    {
+      "id": "dive",
+      "start": { "x": 336, "y": 351 },
+      "control": { "x": 426, "y": 473 },
+      "end": { "x": 551, "y": 473 },
+      "thickness": 22,
+      "optional": true
+    },
+    {
+      "id": "rise",
+      "start": { "x": 766, "y": 473 },
+      "control": { "x": 912, "y": 473 },
+      "end": { "x": 1006, "y": 337 },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "design": {
+    "name": "Roller Coaster",
+    "difficultyRange": [2, 5],
+    "plannedCount": 12,
+    "challenge": "Carry speed down one bank and over an open valley floor into a second rising bank.",
+    "decision": "Choose a valley depth that supplies speed without pitching the bike backward at the exit.",
+    "adjust": {
+      "valleyDepthPx": [145, 256],
+      "floorGapPx": [155, 295],
+      "bankWidthPx": [175, 260],
+      "crestOffsetPx": [-55, 58]
+    },
+    "variations": [
+      "Deep symmetrical bowl",
+      "Short steep return bank",
+      "Offset the low point for a late crest"
+    ],
+    "compatible": [
+      "Gravity",
+      "Momentum",
+      "Airborne transitions"
+    ],
+    "alternatives": [
+      "Connect at the low point",
+      "Make a shallower bowl",
+      "Skip a bank and shape a new exit"
+    ],
+    "failures": [
+      "Bottoming out at a kink",
+      "Losing speed on the return",
+      "Launching too high off the crest"
+    ],
+    "avoidRepeat": "Swap the longer bank and alternate rolling exits with lifting exits. Keep the valley floor open for freehand curves.",
+    "revision": 2
+  }
+}

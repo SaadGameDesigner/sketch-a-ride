@@ -1,6 +1,6 @@
 # Sketch a Ride
 
-A browser drawing puzzle designed by **Saad Ahmed**. Draw roads across the page, then let a cyclist try them. Level 1 starts on a blank page. Both small platforms are optional, and the living rider must reach the golden portal.
+A browser drawing puzzle designed by **Saad Ahmed**. Draw roads across the page, then let a cyclist try them. The living rider must reach the golden portal. Normal play starts at Level 1, the approved introductory bridge.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite, normally [http://127.0.0.1:5173/](http://127.0.0.1:5173/). Use landscape orientation on a phone. The game runs locally without a backend. All art is drawn at runtime, the three fonts are bundled locally, and sound effects start after interaction.
+Open the URL printed by Vite, normally [http://127.0.0.1:5173/](http://127.0.0.1:5173/). Use landscape orientation on a phone. The game runs locally without a backend. The game draws the rider and platforms over local WebP landscapes. The three fonts are bundled locally, and sound effects start after interaction.
 
 | Command | Purpose |
 | --- | --- |
@@ -41,7 +41,9 @@ The cyclist pedals out of the blue portal when you open the level. You can draw 
 
 **Retry** keeps your sketch and brings the rider back through the blue portal. Edit the road or press **Ride** when ready. **Replay** after a win automatically starts a fresh ride after the full entrance. Use **Stop** during Replay to cancel and edit. **Space** or right-click can start the return even during crash or victory feedback.
 
-For a first crossing, connect the three gaps from left to right. For a shortcut, draw over both blocks. To ride under the first floating block, leave space for the helmet all the way past its far corner.
+The grid button opens the level picker. Select an unlocked level to start with an empty page. After a win, Next Level appears when a subsequent released level is available. The latest unlocked level resumes on reload when browser storage is available.
+
+Developers can preview [Level 1](http://localhost:5173/?preview=1) or [the migrated Level 3](http://localhost:5173/?preview=3) on the Vite development server. Preview leaves player progression untouched. See [the handover](PROJECT_HANDOVER.md) for the JSON format and approval process.
 
 ## Project map
 

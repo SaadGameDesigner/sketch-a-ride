@@ -1,0 +1,49 @@
+{
+  "id": "study-t04",
+  "number": 4,
+  "template": "T04",
+  "difficulty": 2,
+  "environment": "alpine",
+  "platforms": [
+    { "id": "launch", "ledge": "left", "x": 0, "y": 369, "width": 204, "height": 24, "angle": 0, "optional": false },
+    { "id": "first", "x": 360, "y": 298, "width": 108, "height": 23, "angle": -0.14, "optional": true },
+    { "id": "hollow", "x": 591, "y": 416, "width": 128, "height": 23, "angle": 0, "optional": true },
+    { "id": "last", "x": 849, "y": 281, "width": 115, "height": 23, "angle": 0.145, "optional": true },
+    { "id": "finish", "ledge": "right", "x": 1144, "y": 343, "width": 136, "height": 24, "angle": 0, "optional": false }
+  ],
+  "design": {
+    "name": "Floating Islands",
+    "difficultyRange": [1, 4],
+    "plannedCount": 13,
+    "challenge": "Pick useful surfaces from a staggered set of optional stepping stones.",
+    "decision": "Trade short connections for a longer shortcut that bypasses the low island.",
+    "adjust": {
+      "islandCount": [2, 4],
+      "widthPx": [85, 170],
+      "heightOffsetPx": [-100, 90],
+      "angleRad": [-0.24, 0.24]
+    },
+    "variations": [
+      "Two flat islands like the migrated layout",
+      "Tilt one takeoff",
+      "Shift the low stone to the exit"
+    ],
+    "compatible": [
+      "Separate strokes",
+      "Optional contacts",
+      "Required contacts later"
+    ],
+    "alternatives": [
+      "Bridge the two high stones",
+      "Visit the low middle island",
+      "Draw an upper bypass"
+    ],
+    "failures": [
+      "Catching a platform side",
+      "Missing a short join",
+      "Excess speed into a rising face"
+    ],
+    "avoidRepeat": "Rotate the height order and which stone is skippable. Do not repeat an identical skyline with cosmetic tilts.",
+    "revision": 2
+  }
+}

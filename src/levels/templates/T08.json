@@ -1,0 +1,58 @@
+{
+  "id": "study-t08",
+  "number": 8,
+  "template": "T08",
+  "difficulty": 3,
+  "environment": "alpine",
+  "platforms": [
+    { "id": "launch", "ledge": "left", "x": 0, "y": 306, "width": 204, "height": 24, "angle": 0, "optional": false },
+    { "id": "landing", "x": 888, "y": 426, "width": 174, "height": 23, "angle": 0.155, "optional": true },
+    { "id": "finish", "ledge": "right", "x": 1144, "y": 441, "width": 136, "height": 24, "angle": 0, "optional": false }
+  ],
+  "curves": [
+    {
+      "id": "launch-lip",
+      "start": { "x": 446, "y": 396 },
+      "control": { "x": 562, "y": 445 },
+      "end": { "x": 681, "y": 376 },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "design": {
+    "name": "Stunt Rider",
+    "difficultyRange": [2, 5],
+    "plannedCount": 12,
+    "challenge": "Shape the run-in to a short rising lip and aim for a descending receiving ramp.",
+    "decision": "Balance takeoff angle against landing distance or build a continuous road.",
+    "adjust": {
+      "lipRisePx": [25, 75],
+      "airGapPx": [145, 280],
+      "landingDropPx": [10, 100],
+      "landingWidthPx": [132, 210]
+    },
+    "variations": [
+      "Low hop with long catch",
+      "Downhill run-up",
+      "Elevated catch with a shorter flight"
+    ],
+    "compatible": [
+      "Airborne momentum",
+      "Safe landings",
+      "Optional stunts",
+      "Jump objectives later"
+    ],
+    "alternatives": [
+      "Use the kicker",
+      "Build a custom launch above it",
+      "Bridge the flight gap"
+    ],
+    "failures": [
+      "Overshooting the catch",
+      "Nose-down landing",
+      "Over-rotating"
+    ],
+    "avoidRepeat": "Pair changes in flight distance with a new landing slope. Keep a non-flip option and never require a rotation.",
+    "revision": 2
+  }
+}

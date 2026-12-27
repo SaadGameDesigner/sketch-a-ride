@@ -94,11 +94,6 @@ button {
     box-shadow 0.11s,
     background-color 0.12s;
 }
-button::before {
-  content: '';
-  position: absolute;
-  inset: -5px;
-}
 button span {
   display: inline-block;
   transform: skewX(-5deg) scaleX(1.37);
@@ -123,12 +118,12 @@ button svg {
   width: 22px;
   height: 22px;
 }
-#sound {
+.top button {
   height: 46px;
   border-radius: 12px;
   width: 47px;
 }
-#sound svg {
+.top button svg {
   width: 23px;
   height: 23px;
 }
@@ -209,6 +204,109 @@ button:active {
   #undo {
     left: 300px;
   }
+}
+
+#level-number {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  transform: translateX(-50%) scaleX(1.2);
+  font:
+    italic 700 24px/1 'Barlow Condensed',
+    sans-serif;
+  color: #354961;
+}
+#level-number::after,
+#picker-title::after {
+  content: '';
+  display: block;
+  width: 70%;
+  height: 4px;
+  margin: 4px auto 0;
+  border-top: 3px solid #ef4035;
+  border-radius: 55%;
+  transform: rotate(-4deg);
+}
+#level-picker {
+  width: min(384px, 90vw);
+  padding: 18px 12px 14px;
+  color: var(--ink);
+  border: 3px solid;
+  border-radius: 14px 18px 12px 15px;
+  background:
+    radial-gradient(circle, #78879922 1px, transparent 1px) 0 0/18px 18px,
+    #fffaf0;
+  box-shadow: 2px 6px 0 var(--ink);
+  overflow: visible;
+  user-select: none;
+}
+#level-picker:has(#level-list button:only-child) {
+  width: min(224px, 90vw);
+}
+#level-picker::backdrop {
+  background: #17253a33;
+}
+#picker-title {
+  margin: 0 auto;
+  width: fit-content;
+  transform: scaleX(1.2) rotate(-2deg);
+  font:
+    italic 700 32px/1 'Barlow Condensed',
+    sans-serif;
+}
+#close-levels {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  box-shadow: 0 2px 0;
+}
+#level-list {
+  margin-top: 8px;
+  padding: 10px 6px 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 49px);
+  justify-content: center;
+  gap: 14px 12px;
+  overflow-y: auto;
+  max-height: min(355px, 100dvh - 148px);
+  overscroll-behavior: contain;
+}
+#level-list button {
+  width: 49px;
+  height: 45px;
+  border-radius: 11px;
+  outline-offset: 3px;
+}
+#level-list button[aria-current] {
+  background: #587797;
+  color: white;
+}
+#level-list button:disabled {
+  color: #566479;
+  border-color: #697689;
+  box-shadow: 0 3px 0 #697689;
+  background: #e3e6e9;
+  cursor: default;
+  transform: none;
+}
+#level-list svg {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  background: var(--paper);
+  border: 1.6px solid;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  padding: 1px;
+  color: #287664;
+  stroke-width: 3;
+}
+#level-list :disabled svg {
+  color: #566479;
 }
 
 /* A taped page occupies the open space above the level. */
@@ -317,6 +415,26 @@ button:active {
 }
 #controls[data-result] .primary {
   width: 154px;
+}
+#controls[data-result]:has(#next:not([hidden])) .bottom {
+  gap: 11px;
+}
+#controls[data-result] #next {
+  width: 132px;
+  gap: 6px;
+  font-size: 22px;
+}
+#controls:has(#next:not([hidden])) #edit {
+  width: 83px;
+  gap: 8px;
+  font-size: 20px;
+}
+#controls:has(#next:not([hidden])) #ride {
+  width: 116px;
+  gap: 9px;
+  font-size: 21px;
+  color: var(--ink);
+  background: var(--paper);
 }
 #controls[data-result] button:focus-visible {
   outline: 2px dashed var(--ink);

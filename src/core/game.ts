@@ -1,6 +1,6 @@
 import { Notebook } from '../drawing/roads'
 import { Ride } from '../physics/ride'
-import type { Level } from '../levels/one'
+import type { Level } from '../levels/level'
 import { Scarf } from '../character/pose'
 import { tuning, passage } from './config'
 import type { Point } from './math'
@@ -76,6 +76,7 @@ export class Game {
   }
   edit(returning = false) {
     const failed = !!this.ride?.reason
+    this.ride?.dispose()
     this.ride = undefined
     this.book.selected = -1
     this.book.cancel()

@@ -1,19 +1,32 @@
 import './style.css'
-import { Game } from './core/game'
 import { tuning } from './core/config'
 import { Clock } from './core/time'
 import { Scene } from './art/scene'
 import { Sound } from './audio/sound'
-import { one } from './levels/one'
+import { catalog } from './levels/catalog'
+import type { Level } from './levels/level'
+import { LevelManager } from './levels/manager'
 import { clamp, type Point } from './core/math'
 
+let preview: Level | undefined
+if (import.meta.env.DEV) {
+  const requested = new URLSearchParams(location.search).get('preview')
+  if (requested !== null) {
+    const { previewLevel } = await import('./levels/preview')
+    preview = await previewLevel(requested)
+  }
+}
 const audio = new Sound()
-const game = new Game(one, audio)
-const { book } = game
+const levels = new LevelManager(catalog, audio, preview)
+let game = levels.game
+let book = game.book
 const clock = new Clock()
 const canvas = document.querySelector('canvas')!
 const scene = new Scene(canvas, game)
 const button = (id: string) => document.getElementById(id) as HTMLButtonElement
+const numberLabel = document.getElementById('level-number')!
+const picker = document.querySelector<HTMLDialogElement>('#level-picker')!
+const choices = document.getElementById('level-list')!
 const tools = document.querySelector<HTMLElement>('.tools')!
 const controls = document.getElementById('controls')!
 const resultNote = document.getElementById('result')!
@@ -39,6 +52,9 @@ function update() {
   if (last === key) return
   last = key
   const idle = game.canDraw
+  numberLabel.textContent = 'Level ' + levels.current.number
+  numberLabel.hidden = !!result || (import.meta.env.DEV && !!levels.current.templatePreview)
+  button('next').hidden = result !== 'win' || !levels.next
   const showNote = !!result && controls.dataset.result !== result
   resultNote.hidden = !result
   if (result) {
@@ -80,6 +96,64 @@ function release() {
   if (active !== undefined && canvas.hasPointerCapture(active)) canvas.releasePointerCapture(active)
   active = undefined
 }
+function changeLevel(id?: string) {
+  if (!(id ? levels.load(id) : levels.advance())) return
+  release()
+  if (picker.open) picker.close()
+  game = levels.game
+  book = game.book
+  scene.setGame(game)
+  turns.clear()
+  clock.remainder = 0
+  previous = performance.now()
+  last = ''
+  if (import.meta.env.DEV && levels.preview) {
+    const url = new URL(location.href)
+    url.searchParams.set('preview', String(levels.current.number))
+    history.replaceState(null, '', url)
+  }
+  audio.play('portal')
+  update()
+}
+function showLevels() {
+  release()
+  book.cancel()
+  game.hover = undefined
+  const tiles = levels.levels.map(({ id, number }) => {
+    const tile = document.createElement('button')
+    const done = levels.progress.done(id)
+    const current = id === levels.current.id
+    tile.disabled = !levels.progress.unlocked(id)
+    tile.dataset.level = id
+    tile.textContent = String(number)
+    const description = tile.disabled ? ', locked' : done ? ', completed' : ''
+    tile.setAttribute('aria-label', (current ? 'Restart level ' : 'Level ') + number + description)
+    if (current) {
+      tile.setAttribute('aria-current', 'true')
+      tile.title = 'Restart level ' + number
+    }
+    if (tile.disabled || done) {
+      const icon = tile.disabled
+        ? '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+        : '<path d="M4 12l5 5L20 6"/>'
+      tile.insertAdjacentHTML(
+        'beforeend',
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' + icon + '</svg>',
+      )
+    }
+    return tile
+  })
+  choices.replaceChildren(...tiles)
+  picker.showModal()
+  choices.querySelector<HTMLElement>('[aria-current]')?.scrollIntoView({ block: 'nearest' })
+}
+choices.addEventListener('click', (event) => {
+  const tile = (event.target as Element).closest('button')
+  if (tile?.dataset.level && !tile.disabled) changeLevel(tile.dataset.level)
+})
+picker.addEventListener('close', () => {
+  previous = performance.now()
+})
 function start() {
   if (game.state === 'riding' || game.state === 'entering') return
   release()
@@ -117,6 +191,9 @@ function bind(id: string, fn: () => void) {
   })
 }
 bind('ride', start)
+bind('next', () => changeLevel())
+bind('levels', showLevels)
+bind('close-levels', () => picker.close())
 bind('stop', () => game.edit())
 bind('edit', () => game.edit())
 bind('clear', clear)
@@ -185,7 +262,7 @@ canvas.addEventListener('pointerleave', () => {
   game.hover = undefined
 })
 window.addEventListener('keydown', (e) => {
-  if (e.repeat) return
+  if (e.repeat || picker.open) return
   const key = e.key.toLowerCase()
   if (e.altKey || ((e.ctrlKey || e.metaKey) && key !== 'z')) return
   audio.unlock()
@@ -214,7 +291,12 @@ document.addEventListener('visibilitychange', () => {
   previous = performance.now()
 })
 function paint(now: number) {
-  const alpha = clock.advance(Math.max(0, (now - previous) / 1000), () => game.step())
+  if (picker.open) {
+    previous = now
+    requestAnimationFrame(paint)
+    return
+  }
+  const alpha = clock.advance(Math.max(0, (now - previous) / 1000), () => levels.step())
   previous = now
   update()
   scene.draw(alpha)
@@ -225,6 +307,11 @@ if (import.meta.env.DEV) {
   // Read-only observations for the local Playwright suite. Absent in dist.
   Object.assign(window, {
     __rideQA: () => ({
+      level: levels.current.id,
+      environment: scene.environmentReady ? levels.current.environment : undefined,
+      markers: levels.current.markers,
+      preview: levels.preview,
+      canUndo: book.canUndo,
       state: game.state,
       result: game.result,
       roads: book.roads,

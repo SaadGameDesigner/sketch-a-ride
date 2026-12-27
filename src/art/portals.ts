@@ -1,6 +1,6 @@
 import { clamp } from '../core/math'
 import { passage } from '../core/config'
-import type { Portal } from '../levels/one'
+import type { Portal } from '../levels/level'
 import { oval, random, type Pen } from './pen'
 
 type Gate = 'start' | 'goal'
@@ -59,11 +59,11 @@ export function clipEntrance(c: Pen, gate: Frame) {
   c.clip()
 }
 
-export function paintPortal(c: Pen, g: Frame, front = false) {
+export function paintPortal(c: Pen, g: Frame, front = false, palette = colors[g.kind]) {
   const { x, y, rx, ry, time, charge, kind, age } = g
   const blue = kind === 'start',
     direction = blue ? 1 : -1
-  const { rim, light, edge, wash } = colors[kind]
+  const { rim, light, edge, wash } = palette
   const spin = direction * time * 1.8 + 0.6
   c.save()
   c.translate(x, y)

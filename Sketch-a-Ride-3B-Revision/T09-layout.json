@@ -1,0 +1,22 @@
+{
+  "purpose": "Design coordinates for a new T09 preview only. Adapt to project schema. This is an untested composition guide, not a playable campaign file.",
+  "canvas": {"width":1280,"height":720,"units":"logical px","origin":"top left","y":"down"},
+  "rectConvention":"x, y mark the upper left of each visible rectangle. Endpoint pins sit on its top face.",
+  "startLedge":{"x":0,"y":340,"width":204,"height":24,"innerPin":[204,340]},
+  "rider":{"axleMidpointX":138,"restingSurfaceY":340,"deriveYFromExistingWheelRadius":true},
+  "finishLedge":{"x":1144,"y":348,"width":136,"height":24,"innerPin":[1144,348]},
+  "flagBase":[1227,348],
+  "portalBases":{"blue":[51,340],"violet":[640,472],"gold":[1187,348]},
+  "upperSteppingStones":[
+    {"x":356,"y":259,"width":98,"height":22},
+    {"x":829,"y":259,"width":98,"height":22}
+  ],
+  "violetPad":{"x":591,"y":472,"width":98,"height":22},
+  "quadraticConvention":"The three points specify the upper riding surface. The second point is a Bezier control point, not an endpoint. Build the lower edge offset toward positive Y along the local normals.",
+  "curvedBricks":[
+    {"id":"descent","start":[306,371],"control":[389,453],"end":[493,441],"thickness":21},
+    {"id":"ascent","start":[795,441],"control":[899,453],"end":[982,371],"thickness":21}
+  ],
+  "initialInk":[],
+  "note":"Keep game scale and existing physics. Adjust for safe rider clearance, entry and exit animation and smooth joins if needed. Violet is a non-teleporting physical checkpoint. If unsupported, identify it as concept-only outside the preview."
+}

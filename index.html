@@ -45,7 +45,18 @@
             />
           </svg>
         </h1>
+        <div id="level-number"></div>
         <div class="top">
+          <button id="levels" aria-label="Levels" title="Choose level" aria-haspopup="dialog" aria-controls="level-picker">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <g fill="currentColor" stroke="none">
+                <rect x="2" y="2" width="8.4" height="8.4" rx="2" />
+                <rect x="13.6" y="2" width="8.4" height="8.4" rx="2" />
+                <rect x="2" y="13.6" width="8.4" height="8.4" rx="2" />
+                <rect x="13.6" y="13.6" width="8.4" height="8.4" rx="2" />
+              </g>
+            </svg>
+          </button>
           <button id="sound" title="Toggle sound" aria-label="Sound" aria-pressed="true">
             <svg viewBox="0 0 24 24">
               <path fill="currentColor" d="M1 9h5l5-4v14l-5-4H1Z" />
@@ -183,6 +194,10 @@
               </svg>
               <span>Ride</span>
             </button>
+            <button id="next" class="primary" hidden>
+              Next Level
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </button>
             <button id="stop" hidden>
               <svg viewBox="0 0 24 24">
                 <rect x="5" y="5" width="14" height="14" fill="currentColor" rx="2" />
@@ -201,6 +216,13 @@
         <div id="announcement" aria-live="polite"></div>
       </div>
     </main>
+    <dialog id="level-picker" aria-labelledby="picker-title">
+      <h2 id="picker-title">Levels</h2>
+      <button id="close-levels" aria-label="Close levels">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div id="level-list"></div>
+    </dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

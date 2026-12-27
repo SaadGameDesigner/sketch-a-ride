@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { one, type Level } from '../../src/levels/one'
+import { migrated as one } from '../../src/levels/catalog'
+import type { Level } from '../../src/levels/level'
 import { point as p, transform } from '../../src/core/math'
 import { Ride, inside } from '../../src/physics/ride'
 import { tuning } from '../../src/core/config'
@@ -81,7 +82,7 @@ describe('road freedom and collision', () => {
     expect(ride.contactPoint?.y).toBeGreaterThan(b.y)
   })
   it('detects a helmet touching the underside away from the sides', () => {
-    const ceiling = { x: 340, y: 283, width: 320, height: 30 }
+    const ceiling = { id: 'ceiling', angle: 0, optional: true, x: 340, y: 283, width: 320, height: 30 }
     const level = { ...one, platforms: [one.platforms[0], ceiling] }
     const { ride } = simulate([[a, p(400, 414), p(560, 388)]], level)
     expect(ride.reason).toBe('BONK!')
@@ -145,7 +146,10 @@ describe('road freedom and collision', () => {
   it('does not stall indefinitely when blocked at the start', () => {
     const { ride } = simulate([], {
       ...one,
-      platforms: [one.platforms[0], { x: 255, y: 350, width: 40, height: 70 }],
+      platforms: [
+        one.platforms[0],
+        { id: 'wall', angle: 0, optional: true, x: 255, y: 350, width: 40, height: 70 },
+      ],
     })
     expect(ride.status).toBe('crashing')
     expect(ride.elapsed).toBeLessThan(3)

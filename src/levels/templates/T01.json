@@ -1,0 +1,42 @@
+{
+  "id": "study-t01",
+  "number": 1,
+  "template": "T01",
+  "difficulty": 1,
+  "environment": "alpine",
+  "platforms": [
+    { "id": "launch", "ledge": "left", "x": 0, "y": 370, "width": 204, "height": 24, "angle": 0, "optional": false },
+    { "id": "finish", "ledge": "right", "x": 1144, "y": 370, "width": 136, "height": 24, "angle": 0, "optional": false }
+  ],
+  "design": {
+    "name": "Broken Bridge",
+    "difficultyRange": [1, 2],
+    "plannedCount": 6,
+    "challenge": "Connect two distant pins at the same height across a 940 px opening.",
+    "decision": "Use one long stroke or draw each half and meet in the middle.",
+    "adjust": {
+      "gapPx": [900, 945],
+      "finishRisePx": [-40, 45]
+    },
+    "variations": [
+      "Change the free span",
+      "Introduce a slight rise or drop"
+    ],
+    "compatible": [
+      "Free drawing",
+      "Endpoint snapping",
+      "Section editing"
+    ],
+    "alternatives": [
+      "Shallow sag",
+      "Low arch",
+      "Two separate sections"
+    ],
+    "failures": [
+      "An open seam drops the front wheel",
+      "A sharp lip kicks the bike up"
+    ],
+    "avoidRepeat": "Keep the opening bridge empty. Vary elevation and available run-up in later versions.",
+    "revision": 2
+  }
+}

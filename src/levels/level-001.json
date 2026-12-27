@@ -1,0 +1,19 @@
+{
+  "id": "first-bridge",
+  "number": 1,
+  "template": "T01",
+  "difficulty": 1,
+  "environment": "alpine",
+  "spawn": { "x": 260, "y": 392 },
+  "start": { "x": 123, "y": 345, "rx": 30, "ry": 70 },
+  "goal": { "x": 1124, "y": 346, "rx": 30, "ry": 70 },
+  "platforms": [
+    { "id": "launch", "wall": "left", "x": 0, "y": 414, "width": 430, "height": 340, "angle": 0, "optional": false },
+    { "id": "finish", "wall": "right", "x": 850, "y": 414, "width": 430, "height": 340, "angle": 0, "optional": false }
+  ],
+  "dialogue": {
+    "intro": ["Can you draw me a road?"],
+    "fail": ["One more try?"],
+    "win": ["We made it!"]
+  }
+}

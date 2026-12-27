@@ -13,8 +13,8 @@ import {
 import { between, clamp, mix, point as p, transform, type Point, type Transform } from '../core/math'
 import { tuning as cfg, HEIGHT, WIDTH } from '../core/config'
 import { helmetRadius, RiderMotion } from '../character/pose'
-import { courses } from '../levels/stone'
-import type { Level, Portal } from '../levels/one'
+import { center, courses, topEdge } from '../levels/stone'
+import type { Level, Portal } from '../levels/level'
 import type { Road } from '../drawing/roads'
 import { m, meters, pixels, vec, read, scale } from './units'
 import { tumble, type Limb, type Momentum } from './tumble'
@@ -70,11 +70,10 @@ export class Ride {
     const ground = this.world.createBody()
     for (const platform of level.platforms) {
       for (const row of courses(platform)) {
-        const { x, y, width: w, height: h } = row
-        ground.createFixture(
-          new Box(m(w / 2), m(h / 2), vec(x + w / 2, y + h / 2), platform.angle ?? 0),
-          { friction: 0.85 },
-        )
+        const { width: w, height: h } = row
+        ground.createFixture(new Box(m(w / 2), m(h / 2), meters(center(row)), platform.angle), {
+          friction: 0.85,
+        })
       }
     }
     // Ghost neighbors only suppress duplicate endpoint normals at exact joins.
@@ -86,9 +85,15 @@ export class Ride {
       if (!joins.has(id)) joins.set(id, [])
       joins.get(id)!.push(other)
     }
-    for (const { x, y, width } of level.platforms) {
-      link(p(x, y), p(x + width, y))
-      link(p(x + width, y), p(x, y))
+    for (const platform of level.platforms) {
+      const [left, right] = topEdge(platform)
+      link(left, right)
+      link(right, left)
+    }
+    for (const { top } of level.meshes) {
+      // The first and last chords give joined ink its local ghost neighbors.
+      link(top[0], top[1])
+      link(top.at(-1)!, top.at(-2)!)
     }
     for (const road of roads)
       if (road.length > 1) {
@@ -105,6 +110,27 @@ export class Ride {
         ox = other.x - q.x,
         oy = other.y - q.y
       if (dx * ox + dy * oy < -0.92 * Math.hypot(dx, dy) * Math.hypot(ox, oy)) return meters(other)
+    }
+    for (const { top, bottom, outline } of level.meshes) {
+      const left = top[0],
+        right = top.at(-1)!
+      const prev = neighbor(left, top[1]),
+        next = neighbor(right, top.at(-2)!)
+      if (!prev && !next) {
+        ground.createFixture(new Chain(outline.map(meters), true), { friction: 0.85 })
+        continue
+      }
+      // A smooth ink join has three edges at the pin. Give the top the ink
+      // tangent, and stop the cap's rounded tip from kicking the wheel above it.
+      // Ghost vertices have no collision geometry. Each real edge appears once.
+      const upper = new Chain(top.map(meters))
+      upper.setPrevVertex(prev ?? meters(bottom[0]))
+      upper.setNextVertex(next ?? meters(bottom.at(-1)!))
+      const lower = new Chain([right, ...bottom.slice().reverse(), left].map(meters))
+      lower.setPrevVertex(meters(next ? between(right, bottom.at(-1)!, -1) : top.at(-2)!))
+      lower.setNextVertex(meters(prev ? between(left, bottom[0], -1) : top[1]))
+      ground.createFixture(upper, { friction: 0.85 })
+      ground.createFixture(lower, { friction: 0.85 })
     }
     for (const road of roads) {
       if (road.length < 2) continue
@@ -159,6 +185,16 @@ export class Ride {
     this.world.on('begin-contact', (contact) => this.collide(contact))
   }
 
+  dispose() {
+    // Planck removes the attached fixtures, contacts and joints with each body.
+    let body = this.world.getBodyList()
+    while (body) {
+      const next = body.getNext()
+      this.world.destroyBody(body)
+      body = next
+    }
+    this.limbs.length = 0
+  }
   get velocity() {
     return pixels(this.chassis.getLinearVelocity())
   }
