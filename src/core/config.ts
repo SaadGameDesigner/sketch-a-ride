@@ -1,0 +1,30 @@
+export const WIDTH = 1280,
+  HEIGHT = 720
+export const passage = { entrySeconds: 1.18, retrySeconds: 0.3, exitSeconds: 0.88 }
+export const tuning = {
+  step: 1 / 120,
+  ppm: 40,
+  gravity: 770,
+  initial: 178,
+  target: 394,
+  driveGain: 5,
+  driveMax: 475,
+  coastBrake: 42,
+  pushSeconds: 0.12,
+  radius: 22,
+  base: 68,
+  suspension: 20,
+  damping: 0.98,
+  stallSeconds: 1.45,
+  crashPause: 0.07,
+  crashTime: 1,
+  landing: 135,
+  hardImpact: 595,
+  snap: 15,
+  hover: 25,
+  spacing: 4,
+  inkWidth: 3.4,
+}
+export const ink = '#17253a',
+  red = '#ef4035',
+  paper = '#fcf8f0'

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fcf8f0" />
+    <title>Sketch a Ride</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main id="game" aria-label="Sketch a Ride">
+      <canvas aria-label="Draw freehand roads, then press Ride or Space. Tap a road to edit."></canvas>
+      <div id="layout">
+        <h1>
+          <svg viewBox="0 0 277 54" role="img" aria-label="Sketch a Ride">
+            <title>Sketch a Ride</title>
+            <g
+              transform="translate(10 24) rotate(-4.3) skewX(-15)"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linejoin="bevel"
+            >
+              <path
+                d="M18 5V3L15.5 .5H3L0 3V10L2 12H15L17.5 14V21L15 24H2L0 22V19
+            M26 -2V26 M41 6L27 16 M32 13L40 25
+            M62 19V21L59 24H48L46 22V10L49 7H59L62 10V15H46
+            M73 1V22L75 24H82 M67 8H82
+            M102 12V10L99 7H89L86 10V21L89 24H99L102 21V19
+            M109 -2V26 M109 12L114 7H122L125 10V26
+            M142 11V10L145 7H155L158 10V26 M158 14H145L142 16V22L145 24H153L158 20
+            M176 26V0H192L195 3V10L192 13H176 M189 13L194 15V26
+            M203 6V26 M203 -2V2
+            M226 -2V26 M226 11L222 7H213L210 10V21L213 24H222L226 20
+            M249 19V21L246 24H235L233 22V10L236 7H246L249 10V15H233"
+                transform="scale(1.05 1)"
+              />
+            </g>
+            <path
+              d="M183 47 Q226 37 273 39"
+              stroke="#ef4035"
+              stroke-width="4"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+        </h1>
+        <div class="top">
+          <button id="sound" title="Toggle sound" aria-label="Sound" aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <path fill="currentColor" d="M1 9h5l5-4v14l-5-4H1Z" />
+              <path class="waves" d="M15 8q4 4 0 8m4-11q7 7 0 14" />
+              <path class="mute" d="m15 9 6 6m0-6-6 6" />
+            </svg>
+          </button>
+        </div>
+        <div id="controls">
+          <div id="result" hidden>
+            <svg
+              class="portrait"
+              viewBox="0 0 218 112"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="3"
+            >
+              <defs>
+                <path
+                  id="little-star"
+                  d="M0-10 3-3 10-2 5 3 6 10 0 6-7 10-5 3-10-2-3-3Z"
+                  fill="#ffca42"
+                  stroke-width="2"
+                />
+              </defs>
+              <g class="win-art">
+                <g transform="translate(149 99) rotate(13)">
+                  <path d="M0 0V-76" stroke-width="4" />
+                  <circle cy="-77" r="3.5" fill="#fff9ed" />
+                  <path d="M0-72Q11-74 22-72T44-72V-39Q33-37 22-39T0-39Z" fill="#fff9ed" />
+                  <path
+                    fill="currentColor"
+                    stroke="none"
+                    d="M0-72Q6-73 11-73V-62Q6-62 0-61ZM22-72Q28-71 33-71V-60Q28-60 22-61ZM11-62Q17-62 22-61V-50Q17-51 11-51ZM33-60Q39-60 44-61V-50Q39-49 33-49ZM0-50Q6-51 11-51V-40Q6-40 0-39ZM22-50Q28-49 33-49V-38Q28-38 22-39Z"
+                  />
+                </g>
+                <use href="#little-star" transform="translate(45 40) rotate(-18) scale(1.25)" />
+                <use href="#little-star" transform="translate(145 19) rotate(17) scale(.82)" />
+                <path
+                  d="M64 18l5 10m-19-2-3-6m108 46 8-3m23 21 7 5M21 59l8-1"
+                  stroke="#e9a122"
+                  stroke-width="4"
+                />
+                <path d="M18 38l6 3m61-25-4-9m77 76 9 3" stroke="#ef4035" stroke-width="4" />
+                <path d="m68 51-6 4m113 17 6-4M42 64l-7 7" stroke="#18abba" stroke-width="4" />
+              </g>
+              <g class="loss-art">
+                <path
+                  d="M52 44q-14-10 3-15M161 46q19-8-4-17M55 57q-18-6-24-5M153 58q16 2 26-4"
+                  stroke="#657990"
+                  stroke-width="2.4"
+                />
+                <path
+                  d="M64 25Q104 12 150 24"
+                  stroke="#8fa2b0"
+                  stroke-width="2"
+                  stroke-dasharray="9 6"
+                />
+                <use href="#little-star" transform="translate(55 26) rotate(-17)" />
+                <use href="#little-star" transform="translate(123 14) rotate(12) scale(.87)" />
+                <use href="#little-star" transform="translate(170 39) rotate(16) scale(1.08)" />
+                <path
+                  d="M78 12l-2-6m119 39-8 2m-6 20 6 5m-31-56 5-5m-137 19 9 4"
+                  stroke="#ef4035"
+                  stroke-width="3.4"
+                />
+              </g>
+              <!-- The same striped helmet and forked scarf as the live rider. -->
+              <path d="M103 86C82 83 71 68 42 78L53 83 41 95C65 86 76 101 104 96Z" fill="#ef4035" />
+              <path d="M55 80q14-3 25 4" stroke="#ff9382" stroke-width="2.6" />
+              <path d="M85 90Q100 82 124 88Q133 92 126 101Q106 107 87 101Q81 98 85 90Z" fill="#ef4035" />
+              <g class="helmet">
+                <circle cx="108" cy="58" r="33" fill="#fff2dc" stroke-width="4" />
+                <path
+                  d="M74 56C70 13 135 3 142 49L153 53Q140 54 138 53C118 48 95 51 74 56Z"
+                  fill="currentColor"
+                  stroke-width="3.5"
+                />
+                <path
+                  d="M95 26Q102 22 110 23Q124 30 128 50L117 49Q113 33 95 26"
+                  fill="#ef4035"
+                  stroke="none"
+                />
+                <path d="M83 43q4-8 11-10" stroke="#667993" stroke-width="4" />
+                <g class="win-art">
+                  <path d="M100 63q4-10 10-2m13-1q4-10 9-1" stroke-width="3.8" />
+                  <path d="M107 69Q118 71 129 66Q126 79 120 80Q113 81 107 69" fill="currentColor" />
+                  <path d="M114 76q5-4 10-2-3 8-10 2" fill="#ff806e" stroke="none" />
+                  <path d="m92 68 6-2m33 0 3-1" stroke="#f8a28c" stroke-width="4.3" />
+                </g>
+                <g class="loss-art">
+                  <path d="m98 58 9 8m-9 0 9-8m14-1 8 8m-8 0 8-8" stroke-width="3.8" />
+                  <path d="M107 78q4-6 8-3t8-2" />
+                  <path d="m89 69 2-3m1 6 3-4" stroke="#db8d74" stroke-width="2" />
+                </g>
+              </g>
+            </svg>
+            <h2 id="result-title"></h2>
+            <svg class="underline" viewBox="0 0 146 12" aria-hidden="true">
+              <path
+                d="M3 9Q69 -1 141 5"
+                stroke="#ef4035"
+                stroke-width="4"
+                stroke-linecap="round"
+                fill="none"
+              />
+            </svg>
+            <p id="result-line"></p>
+          </div>
+          <div class="bottom">
+            <button id="clear" title="Clear all roads (R)">
+              <svg viewBox="0 0 24 24">
+                <path d="m2 14 12-11 7 7-10 10H7Z" fill="#fff" />
+                <path d="m2 14 7-6 7 7-5 5H7Z" fill="#ff9c9b" />
+                <path d="M7 20h14" />
+              </svg>
+              <span>Clear</span>
+            </button>
+            <button id="edit" hidden>
+              <svg viewBox="0 0 24 24">
+                <path d="M3 21l1-6L17 2l5 5L9 20Z" fill="#ffd077" />
+                <path d="m15 4 5 5M4 15l5 5" />
+              </svg>
+              <span>Edit</span>
+            </button>
+            <button id="ride" class="primary" title="Start riding (Space or right click)">
+              <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
+                <path d="M5 3v18l16-9Z" fill="currentColor" stroke="none" />
+              </svg>
+              <svg viewBox="0 0 24 24" class="retry-icon" aria-hidden="true">
+                <path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6" stroke-width="2.8" />
+              </svg>
+              <span>Ride</span>
+            </button>
+            <button id="stop" hidden>
+              <svg viewBox="0 0 24 24">
+                <rect x="5" y="5" width="14" height="14" fill="currentColor" rx="2" />
+              </svg>
+              <span>Stop</span>
+            </button>
+          </div>
+        </div>
+        <div class="tools" hidden>
+          <button id="erase">Erase</button>
+          <button id="deselect" aria-label="Deselect section">×</button>
+        </div>
+        <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" hidden>
+          <svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 6v3" /></svg>
+        </button>
+        <div id="announcement" aria-live="polite"></div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
