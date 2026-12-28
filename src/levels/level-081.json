@@ -1,0 +1,67 @@
+{
+  "id": "ride-081",
+  "number": 81,
+  "template": "T01",
+  "difficulty": 2,
+  "category": "limited-ink",
+  "environment": "moonlit",
+  "origin": {
+    "kind": "generated",
+    "seed": 210870567,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 324,
+      "width": 212,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 471,
+      "y": 343,
+      "width": 258,
+      "height": 23,
+      "angle": 0.06,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1144,
+      "y": 389,
+      "width": 136,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {},
+  "inkLimit": 868,
+  "dialogue": {
+    "intro": [
+      "The bricks save ink!"
+    ]
+  },
+  "spawn": {
+    "x": 146,
+    "y": 302
+  },
+  "start": {
+    "x": 51,
+    "y": 264,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1187,
+    "y": 329,
+    "rx": 26,
+    "ry": 60
+  }
+}

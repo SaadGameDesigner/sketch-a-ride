@@ -1,0 +1,94 @@
+{
+  "id": "ride-091",
+  "number": 91,
+  "template": "T04",
+  "difficulty": 4,
+  "category": "mastery",
+  "environment": "moonlit",
+  "origin": {
+    "kind": "generated",
+    "seed": 1050960333,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 339,
+      "width": 220,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 420,
+      "y": 299,
+      "width": 134,
+      "height": 23,
+      "angle": -0.11,
+      "optional": true
+    },
+    {
+      "id": "b",
+      "x": 679,
+      "y": 352,
+      "width": 144,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 920,
+      "y": 254,
+      "width": 105,
+      "height": 23,
+      "angle": -0.12,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1144,
+      "y": 278,
+      "width": 136,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "checkpoints": [
+      {
+        "id": "violet-b",
+        "base": "b",
+        "x": 751,
+        "y": 296,
+        "rx": 25,
+        "ry": 56
+      }
+    ],
+    "jumpTargets": [
+      "b"
+    ]
+  },
+  "inkLimit": 655,
+  "spawn": {
+    "x": 154,
+    "y": 317
+  },
+  "start": {
+    "x": 51,
+    "y": 279,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1187,
+    "y": 218,
+    "rx": 26,
+    "ry": 60
+  }
+}

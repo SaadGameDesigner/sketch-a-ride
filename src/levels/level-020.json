@@ -1,0 +1,93 @@
+{
+  "id": "ride-020",
+  "number": 20,
+  "template": "T07",
+  "difficulty": 3,
+  "category": "momentum",
+  "environment": "alpine",
+  "origin": {
+    "kind": "generated",
+    "seed": 1598661106,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 262,
+      "width": 220,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1136,
+      "y": 225,
+      "width": 144,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 352,
+        "y": 337
+      },
+      "control": {
+        "x": 455,
+        "y": 514
+      },
+      "end": {
+        "x": 605,
+        "y": 512
+      },
+      "thickness": 22,
+      "optional": true
+    },
+    {
+      "id": "b",
+      "start": {
+        "x": 739,
+        "y": 512
+      },
+      "control": {
+        "x": 884,
+        "y": 511
+      },
+      "end": {
+        "x": 986,
+        "y": 341
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {},
+  "dialogue": {
+    "intro": [
+      "Save some speed for the climb!"
+    ]
+  },
+  "spawn": {
+    "x": 154,
+    "y": 240
+  },
+  "start": {
+    "x": 51,
+    "y": 202,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1179,
+    "y": 165,
+    "rx": 26,
+    "ry": 60
+  }
+}

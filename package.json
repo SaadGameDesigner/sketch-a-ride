@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "campaign:verify": "node scripts/generate.mjs --verify",
+    "campaign:generate": "node scripts/generate.mjs --save",
+    "campaign:review": "node scripts/preview-campaign.mjs",
     "build": "tsc --noEmit && vite build && node scripts/check-dist.mjs",
     "preview": "vite preview",
     "test": "vitest run tests/unit",

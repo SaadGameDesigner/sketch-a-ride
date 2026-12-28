@@ -1,0 +1,94 @@
+{
+  "id": "ride-076",
+  "number": 76,
+  "template": "T05",
+  "difficulty": 3,
+  "category": "combination",
+  "environment": "desert",
+  "origin": {
+    "kind": "generated",
+    "seed": 4217634986,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 305,
+      "width": 204,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "b",
+      "x": 943,
+      "y": 405,
+      "width": 110,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1138,
+      "y": 353,
+      "width": 142,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 431,
+        "y": 399
+      },
+      "control": {
+        "x": 632,
+        "y": 177
+      },
+      "end": {
+        "x": 856,
+        "y": 391
+      },
+      "thickness": 22,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "requiredBricks": [
+      "a"
+    ],
+    "checkpoints": [
+      {
+        "id": "violet-b",
+        "base": "b",
+        "x": 998,
+        "y": 349,
+        "rx": 25,
+        "ry": 56
+      }
+    ]
+  },
+  "spawn": {
+    "x": 138,
+    "y": 283
+  },
+  "start": {
+    "x": 51,
+    "y": 245,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1181,
+    "y": 293,
+    "rx": 26,
+    "ry": 60
+  }
+}

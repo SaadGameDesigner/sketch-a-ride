@@ -1,0 +1,130 @@
+{
+  "id": "ride-100",
+  "number": 100,
+  "template": "T10",
+  "difficulty": 5,
+  "category": "mastery",
+  "environment": "moonlit",
+  "origin": {
+    "kind": "generated",
+    "seed": 3468142850,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 262,
+      "width": 212,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 309,
+      "y": 315,
+      "width": 98,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 831,
+      "y": 368,
+      "width": 173,
+      "height": 23,
+      "angle": 0.15,
+      "optional": true
+    },
+    {
+      "id": "d",
+      "x": 1022,
+      "y": 388,
+      "width": 86,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1136,
+      "y": 365,
+      "width": 144,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "b",
+      "start": {
+        "x": 507,
+        "y": 338
+      },
+      "control": {
+        "x": 596,
+        "y": 390
+      },
+      "end": {
+        "x": 706,
+        "y": 323
+      },
+      "thickness": 22,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "requiredBricks": [
+      "b"
+    ],
+    "checkpoints": [
+      {
+        "id": "violet-a",
+        "base": "a",
+        "x": 358,
+        "y": 259,
+        "rx": 25,
+        "ry": 56
+      },
+      {
+        "id": "violet-d",
+        "base": "d",
+        "x": 1065,
+        "y": 332,
+        "rx": 25,
+        "ry": 56
+      }
+    ],
+    "ordered": true,
+    "jumpTargets": [
+      "c"
+    ]
+  },
+  "inkLimit": 409,
+  "dialogue": {
+    "intro": [
+      "One last ride. Let’s fly!"
+    ]
+  },
+  "spawn": {
+    "x": 146,
+    "y": 240
+  },
+  "start": {
+    "x": 51,
+    "y": 202,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1179,
+    "y": 305,
+    "rx": 26,
+    "ry": 60
+  }
+}

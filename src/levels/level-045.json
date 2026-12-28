@@ -1,0 +1,126 @@
+{
+  "id": "ride-045",
+  "number": 45,
+  "template": "T09",
+  "difficulty": 3,
+  "category": "connection",
+  "environment": "pine",
+  "origin": {
+    "kind": "generated",
+    "seed": 3436987451,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 340,
+      "width": 216,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 356,
+      "y": 259,
+      "width": 98,
+      "height": 22,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "b",
+      "x": 829,
+      "y": 259,
+      "width": 98,
+      "height": 22,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "d",
+      "x": 591,
+      "y": 472,
+      "width": 98,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1140,
+      "y": 348,
+      "width": 140,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "c",
+      "start": {
+        "x": 306,
+        "y": 371
+      },
+      "control": {
+        "x": 389,
+        "y": 453
+      },
+      "end": {
+        "x": 493,
+        "y": 441
+      },
+      "thickness": 21,
+      "optional": true
+    },
+    {
+      "id": "e",
+      "start": {
+        "x": 795,
+        "y": 441
+      },
+      "control": {
+        "x": 899,
+        "y": 453
+      },
+      "end": {
+        "x": 982,
+        "y": 371
+      },
+      "thickness": 21,
+      "optional": true
+    }
+  ],
+  "objectives": {
+    "checkpoints": [
+      {
+        "id": "violet-d",
+        "base": "d",
+        "x": 640,
+        "y": 416,
+        "rx": 25,
+        "ry": 56
+      }
+    ]
+  },
+  "spawn": {
+    "x": 150,
+    "y": 318
+  },
+  "start": {
+    "x": 51,
+    "y": 280,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1183,
+    "y": 288,
+    "rx": 26,
+    "ry": 60
+  }
+}

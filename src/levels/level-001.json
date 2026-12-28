@@ -3,17 +3,61 @@
   "number": 1,
   "template": "T01",
   "difficulty": 1,
+  "category": "fundamentals",
   "environment": "alpine",
-  "spawn": { "x": 260, "y": 392 },
-  "start": { "x": 123, "y": 345, "rx": 30, "ry": 70 },
-  "goal": { "x": 1124, "y": 346, "rx": 30, "ry": 70 },
+  "origin": {
+    "kind": "generated",
+    "seed": 2636863895,
+    "revision": 2
+  },
   "platforms": [
-    { "id": "launch", "wall": "left", "x": 0, "y": 414, "width": 430, "height": 340, "angle": 0, "optional": false },
-    { "id": "finish", "wall": "right", "x": 850, "y": 414, "width": 430, "height": 340, "angle": 0, "optional": false }
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 370,
+      "width": 204,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1144,
+      "y": 370,
+      "width": 136,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
   ],
+  "objectives": {},
   "dialogue": {
-    "intro": ["Can you draw me a road?"],
-    "fail": ["One more try?"],
-    "win": ["We made it!"]
+    "intro": [
+      "Can you draw me a road?"
+    ],
+    "fail": [
+      "One more try?"
+    ],
+    "win": [
+      "We made it!"
+    ]
+  },
+  "spawn": {
+    "x": 138,
+    "y": 348
+  },
+  "start": {
+    "x": 51,
+    "y": 310,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1187,
+    "y": 310,
+    "rx": 26,
+    "ry": 60
   }
 }

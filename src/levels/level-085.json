@@ -1,0 +1,100 @@
+{
+  "id": "ride-085",
+  "number": 85,
+  "template": "T04",
+  "difficulty": 4,
+  "category": "limited-ink",
+  "environment": "moonlit",
+  "origin": {
+    "kind": "generated",
+    "seed": 2339850211,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 360,
+      "width": 226,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 366,
+      "y": 292,
+      "width": 146,
+      "height": 23,
+      "angle": -0.11,
+      "optional": true
+    },
+    {
+      "id": "b",
+      "x": 602,
+      "y": 386,
+      "width": 132,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 822,
+      "y": 227,
+      "width": 97,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "d",
+      "x": 920,
+      "y": 412,
+      "width": 119,
+      "height": 23,
+      "angle": -0.06,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1136,
+      "y": 287,
+      "width": 144,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "checkpoints": [
+      {
+        "id": "violet-b",
+        "base": "b",
+        "x": 668,
+        "y": 330,
+        "rx": 25,
+        "ry": 56
+      }
+    ]
+  },
+  "inkLimit": 716,
+  "spawn": {
+    "x": 160,
+    "y": 338
+  },
+  "start": {
+    "x": 51,
+    "y": 300,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1179,
+    "y": 227,
+    "rx": 26,
+    "ry": 60
+  }
+}

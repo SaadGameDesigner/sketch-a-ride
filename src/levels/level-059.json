@@ -1,0 +1,96 @@
+{
+  "id": "ride-059",
+  "number": 59,
+  "template": "T08",
+  "difficulty": 4,
+  "category": "flight",
+  "environment": "pine",
+  "origin": {
+    "kind": "generated",
+    "seed": 1976904685,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 252,
+      "width": 222,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "b",
+      "x": 881,
+      "y": 385,
+      "width": 131,
+      "height": 23,
+      "angle": 0.09,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 350,
+      "y": 270,
+      "width": 89,
+      "height": 23,
+      "angle": 0.16,
+      "optional": false
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1142,
+      "y": 405,
+      "width": 138,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 518,
+        "y": 329
+      },
+      "control": {
+        "x": 589,
+        "y": 401
+      },
+      "end": {
+        "x": 699,
+        "y": 332
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {
+    "jumpTargets": [
+      "b"
+    ],
+    "requiredBricks": [
+      "c"
+    ]
+  },
+  "spawn": {
+    "x": 156,
+    "y": 230
+  },
+  "start": {
+    "x": 51,
+    "y": 192,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1185,
+    "y": 345,
+    "rx": 26,
+    "ry": 60
+  }
+}

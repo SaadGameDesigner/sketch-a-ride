@@ -1,0 +1,93 @@
+{
+  "id": "ride-075",
+  "number": 75,
+  "template": "T08",
+  "difficulty": 4,
+  "category": "combination",
+  "environment": "desert",
+  "origin": {
+    "kind": "generated",
+    "seed": 1499236093,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 297,
+      "width": 210,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 362.5,
+      "y": 370,
+      "width": 119,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "b",
+      "x": 590,
+      "y": 358,
+      "width": 112,
+      "height": 23,
+      "angle": -0.17,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 832,
+      "y": 417,
+      "width": 164,
+      "height": 23,
+      "angle": 0.16,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1140,
+      "y": 418,
+      "width": 140,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "checkpoints": [
+      {
+        "id": "violet-a",
+        "base": "a",
+        "x": 422,
+        "y": 314,
+        "rx": 25,
+        "ry": 56
+      }
+    ],
+    "jumpTargets": [
+      "c"
+    ]
+  },
+  "spawn": {
+    "x": 144,
+    "y": 275
+  },
+  "start": {
+    "x": 51,
+    "y": 237,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1183,
+    "y": 358,
+    "rx": 26,
+    "ry": 60
+  }
+}

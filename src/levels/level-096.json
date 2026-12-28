@@ -1,0 +1,97 @@
+{
+  "id": "ride-096",
+  "number": 96,
+  "template": "T08",
+  "difficulty": 4,
+  "category": "mastery",
+  "environment": "moonlit",
+  "origin": {
+    "kind": "generated",
+    "seed": 1473348166,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 258,
+      "width": 222,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "b",
+      "x": 803,
+      "y": 396,
+      "width": 134,
+      "height": 23,
+      "angle": 0.17,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 996,
+      "y": 341,
+      "width": 86,
+      "height": 23,
+      "angle": -0.08,
+      "optional": false
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1144,
+      "y": 369,
+      "width": 136,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 380,
+        "y": 354
+      },
+      "control": {
+        "x": 515,
+        "y": 416
+      },
+      "end": {
+        "x": 603,
+        "y": 333
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {
+    "requiredBricks": [
+      "c"
+    ],
+    "jumpTargets": [
+      "b"
+    ]
+  },
+  "inkLimit": 478,
+  "spawn": {
+    "x": 156,
+    "y": 236
+  },
+  "start": {
+    "x": 51,
+    "y": 198,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1187,
+    "y": 309,
+    "rx": 26,
+    "ry": 60
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "ride-041",
+  "number": 41,
+  "template": "T09",
+  "difficulty": 2,
+  "category": "connection",
+  "environment": "pine",
+  "origin": {
+    "kind": "generated",
+    "seed": 1442733439,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 376,
+      "width": 224,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 588.5,
+      "y": 385,
+      "width": 145,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1136,
+      "y": 362,
+      "width": 144,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "checkpoints": [
+      {
+        "id": "violet-a",
+        "base": "a",
+        "x": 661,
+        "y": 329,
+        "rx": 25,
+        "ry": 56
+      }
+    ]
+  },
+  "dialogue": {
+    "intro": [
+      "Connect the pad and ride through!"
+    ]
+  },
+  "spawn": {
+    "x": 158,
+    "y": 354
+  },
+  "start": {
+    "x": 51,
+    "y": 316,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1179,
+    "y": 302,
+    "rx": 26,
+    "ry": 60
+  }
+}

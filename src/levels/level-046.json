@@ -1,0 +1,108 @@
+{
+  "id": "ride-046",
+  "number": 46,
+  "template": "T07",
+  "difficulty": 3,
+  "category": "connection",
+  "environment": "pine",
+  "origin": {
+    "kind": "generated",
+    "seed": 1860959720,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 249,
+      "width": 216,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "b",
+      "x": 620,
+      "y": 498,
+      "width": 130,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1142,
+      "y": 306,
+      "width": 138,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 367,
+        "y": 364
+      },
+      "control": {
+        "x": 441,
+        "y": 484
+      },
+      "end": {
+        "x": 535,
+        "y": 480
+      },
+      "thickness": 22,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "start": {
+        "x": 859,
+        "y": 464
+      },
+      "control": {
+        "x": 963,
+        "y": 449
+      },
+      "end": {
+        "x": 1006,
+        "y": 347
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {
+    "checkpoints": [
+      {
+        "id": "violet-b",
+        "base": "b",
+        "x": 685,
+        "y": 442,
+        "rx": 25,
+        "ry": 56
+      }
+    ]
+  },
+  "spawn": {
+    "x": 150,
+    "y": 227
+  },
+  "start": {
+    "x": 51,
+    "y": 189,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1185,
+    "y": 246,
+    "rx": 26,
+    "ry": 60
+  }
+}

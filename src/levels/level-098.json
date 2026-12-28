@@ -1,0 +1,139 @@
+{
+  "id": "ride-098",
+  "number": 98,
+  "template": "T09",
+  "difficulty": 5,
+  "category": "mastery",
+  "environment": "moonlit",
+  "origin": {
+    "kind": "generated",
+    "seed": 2451617252,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 374,
+      "width": 208,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 337,
+      "y": 412,
+      "width": 86,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "b",
+      "x": 482,
+      "y": 249,
+      "width": 131,
+      "height": 23,
+      "angle": -0.19,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 617,
+      "y": 481,
+      "width": 110,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "e",
+      "x": 996,
+      "y": 312,
+      "width": 88,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1136,
+      "y": 281,
+      "width": 144,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "d",
+      "start": {
+        "x": 826,
+        "y": 437
+      },
+      "control": {
+        "x": 885,
+        "y": 423
+      },
+      "end": {
+        "x": 923,
+        "y": 367
+      },
+      "thickness": 22,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "requiredBricks": [
+      "d"
+    ],
+    "checkpoints": [
+      {
+        "id": "violet-a",
+        "base": "a",
+        "x": 380,
+        "y": 356,
+        "rx": 25,
+        "ry": 56
+      },
+      {
+        "id": "violet-c",
+        "base": "c",
+        "x": 672,
+        "y": 425,
+        "rx": 25,
+        "ry": 56
+      },
+      {
+        "id": "violet-e",
+        "base": "e",
+        "x": 1040,
+        "y": 256,
+        "rx": 25,
+        "ry": 56
+      }
+    ],
+    "ordered": true
+  },
+  "inkLimit": 671,
+  "spawn": {
+    "x": 142,
+    "y": 352
+  },
+  "start": {
+    "x": 51,
+    "y": 314,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1179,
+    "y": 221,
+    "rx": 26,
+    "ry": 60
+  }
+}

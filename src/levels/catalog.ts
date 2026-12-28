@@ -1,9 +1,4 @@
-import bridge from './level-001.json'
-import crossing from './level-003.json'
 import { loadLevel, type Level } from './level'
-
-// Explicit imports are the production allowlist. Drafts have no import here.
-export const migrated = loadLevel(crossing)
 
 export function campaign(entries: Level[]) {
   const ids = new Set<string>()
@@ -18,5 +13,14 @@ export function campaign(entries: Level[]) {
   return gap < 0 ? ordered : ordered.slice(0, gap)
 }
 
-// Level 1 passed design review and a real ride. Level 3 waits for Level 2.
-export const catalog = campaign([loadLevel(bridge), migrated])
+// Only numbered, published configurations live at this depth. Template
+// studies, authoring tools and private inputs are outside this allowlist.
+const files = import.meta.glob('./level-???.json', { eager: true, import: 'default' })
+export const catalog = campaign(
+  Object.entries(files).map(([file, raw]) => {
+    const level = loadLevel(raw)
+    if (file !== './level-' + String(level.number).padStart(3, '0') + '.json')
+      throw Error('Level number does not match filename ' + file)
+    return level
+  }),
+)

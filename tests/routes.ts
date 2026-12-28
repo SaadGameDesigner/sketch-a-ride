@@ -1,4 +1,4 @@
-import { migrated as one } from '../src/levels/catalog'
+import { migrated as one } from './fixtures/legacy'
 import { Notebook } from '../src/drawing/roads'
 import { point as p, type Point } from '../src/core/math'
 export const [a, b, c, d, e, f] = one.markers

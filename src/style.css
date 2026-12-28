@@ -5,6 +5,11 @@
 :root {
   --ink: #17253a;
   --paper: #fcf8f0;
+  /* Scene measures the letterbox inside the safe rectangle in logical units. */
+  --extra-x: 0px;
+  --extra-y: 0px;
+  --hud-x: calc(22px - var(--extra-x));
+  --hud-y: calc(17px - var(--extra-y));
   color: var(--ink);
   background: var(--paper);
 }
@@ -17,17 +22,16 @@ h1 {
   margin: 0;
 }
 main,
-canvas {
+main > canvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
-canvas {
+main > canvas {
   cursor:
     url('/src/art/pencil.svg') 2 29,
     auto;
@@ -43,8 +47,8 @@ canvas {
 }
 h1 {
   position: absolute;
-  top: 10px;
-  left: 34px;
+  top: calc(var(--hud-y) - 7px);
+  left: var(--hud-x);
   width: 276px;
 }
 svg {
@@ -59,12 +63,12 @@ svg {
   align-items: center;
 }
 .top {
-  top: 20px;
-  right: 25px;
-  gap: 12px;
+  top: var(--hud-y);
+  right: var(--hud-x);
+  gap: 14px;
 }
 .bottom {
-  bottom: 17px;
+  bottom: var(--hud-y);
   left: 50%;
   transform: translateX(-50%);
   gap: 14px;
@@ -152,7 +156,7 @@ button svg {
 #undo {
   position: absolute;
   left: 425px;
-  bottom: 20px;
+  bottom: calc(var(--hud-y) + 3px);
 }
 #announcement {
   position: absolute;
@@ -176,11 +180,11 @@ button:active {
 }
 @media (max-width: 940px), (max-height: 520px) {
   .top {
-    transform: scale(1.18);
+    transform: scale(1.35);
     transform-origin: top right;
   }
   .bottom {
-    transform: translateX(-50%) scale(1.16);
+    transform: translateX(-50%) scale(1.32);
     transform-origin: bottom;
   }
   .tools {
@@ -188,8 +192,9 @@ button:active {
     transform-origin: bottom;
   }
   #undo {
-    left: 386px;
-    transform: scale(1.25);
+    left: 378px;
+    transform: scale(1.34);
+    transform-origin: left bottom;
   }
 }
 @media (orientation: portrait) {
@@ -202,14 +207,14 @@ button:active {
     transform-origin: bottom;
   }
   #undo {
-    left: 300px;
+    left: 340px;
   }
 }
 
 #level-number {
   position: absolute;
   left: 50%;
-  top: 30px;
+  top: calc(var(--hud-y) - 5px);
   transform: translateX(-50%) scaleX(1.2);
   font:
     italic 700 24px/1 'Barlow Condensed',

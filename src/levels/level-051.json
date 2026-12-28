@@ -1,0 +1,89 @@
+{
+  "id": "ride-051",
+  "number": 51,
+  "template": "T08",
+  "difficulty": 2,
+  "category": "flight",
+  "environment": "pine",
+  "origin": {
+    "kind": "generated",
+    "seed": 2249268837,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 306,
+      "width": 226,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "b",
+      "x": 822,
+      "y": 426,
+      "width": 222,
+      "height": 23,
+      "angle": 0.155,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1142,
+      "y": 441,
+      "width": 138,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 446,
+        "y": 396
+      },
+      "control": {
+        "x": 562,
+        "y": 445
+      },
+      "end": {
+        "x": 681,
+        "y": 376
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {
+    "jumpTargets": [
+      "b"
+    ]
+  },
+  "dialogue": {
+    "intro": [
+      "Jump onto the arrow brick!"
+    ]
+  },
+  "spawn": {
+    "x": 160,
+    "y": 284
+  },
+  "start": {
+    "x": 51,
+    "y": 246,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1185,
+    "y": 381,
+    "rx": 26,
+    "ry": 60
+  }
+}

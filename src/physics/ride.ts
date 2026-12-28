@@ -16,10 +16,14 @@ import { helmetRadius, RiderMotion } from '../character/pose'
 import { center, courses, topEdge } from '../levels/stone'
 import type { Level, Portal } from '../levels/level'
 import type { Road } from '../drawing/roads'
+import { WheelTrace } from '../drawing/trace'
 import { m, meters, pixels, vec, read, scale } from './units'
 import { tumble, type Limb, type Momentum } from './tumble'
 
-type Status = 'riding' | 'crashing' | 'crashed' | 'victory'
+import { collects, mounted } from './pickup'
+import { Objectives, enters } from './objectives'
+
+type Status = 'riding' | 'crashing' | 'crashed' | 'victory' | 'missed'
 type Reason = 'BONK!' | 'AHHH!' | 'OOF!' | 'ALMOST!' | 'WHOOPS!'
 type Cause = 'helmet' | 'wheel' | 'gap' | 'climb' | 'flip' | 'landing' | 'jump' | 'tumble'
 type Hit = { speed: number; point: Point; normal: Point }
@@ -33,6 +37,8 @@ const blend = (a: Transform, b: Transform, t: number): Transform => ({
 })
 
 export class Ride {
+  readonly objectives: Objectives
+  readonly trace = new WheelTrace()
   readonly world = new World(vec(0, cfg.gravity))
   readonly chassis: Body
   readonly wheels: Body[]
@@ -47,8 +53,10 @@ export class Ride {
   private overturned = 0
   private airTime = 0
   private takeoff?: Transform
-  private pending?: 'BACKFLIP!' | 'NICE LANDING!'
-  private balanced = 0
+  private pending?: 'BACKFLIP!' | 'FRONTFLIP!' | 'NICE LANDING!'
+  safeFlip = false
+  pickedAt?: number
+  private balancedTicks = 0
   stunt?: { text: string; at: number }
   touchdown?: Hit
   cause: Cause = 'tumble'
@@ -67,13 +75,15 @@ export class Ride {
     roads: Road[],
   ) {
     // A fresh world owns exactly one attempt. Connection markers have no fixtures.
+    this.objectives = new Objectives(level, roads)
     const ground = this.world.createBody()
     for (const platform of level.platforms) {
       for (const row of courses(platform)) {
         const { width: w, height: h } = row
-        ground.createFixture(new Box(m(w / 2), m(h / 2), meters(center(row)), platform.angle), {
+        const box = ground.createFixture(new Box(m(w / 2), m(h / 2), meters(center(row)), platform.angle), {
           friction: 0.85,
         })
+        this.objectives.register(box, platform.id, topEdge(platform))
       }
     }
     // Ghost neighbors only suppress duplicate endpoint normals at exact joins.
@@ -111,13 +121,14 @@ export class Ride {
         oy = other.y - q.y
       if (dx * ox + dy * oy < -0.92 * Math.hypot(dx, dy) * Math.hypot(ox, oy)) return meters(other)
     }
-    for (const { top, bottom, outline } of level.meshes) {
+    for (const { id, top, bottom, outline } of level.meshes) {
       const left = top[0],
         right = top.at(-1)!
       const prev = neighbor(left, top[1]),
         next = neighbor(right, top.at(-2)!)
       if (!prev && !next) {
-        ground.createFixture(new Chain(outline.map(meters), true), { friction: 0.85 })
+        const surface = ground.createFixture(new Chain(outline.map(meters), true), { friction: 0.85 })
+        this.objectives.register(surface, id, top)
         continue
       }
       // A smooth ink join has three edges at the pin. Give the top the ink
@@ -129,7 +140,7 @@ export class Ride {
       const lower = new Chain([right, ...bottom.slice().reverse(), left].map(meters))
       lower.setPrevVertex(meters(next ? between(right, bottom.at(-1)!, -1) : top.at(-2)!))
       lower.setNextVertex(meters(prev ? between(left, bottom[0], -1) : top[1]))
-      ground.createFixture(upper, { friction: 0.85 })
+      this.objectives.register(ground.createFixture(upper, { friction: 0.85 }), id, top)
       ground.createFixture(lower, { friction: 0.85 })
     }
     for (const road of roads) {
@@ -139,7 +150,9 @@ export class Ride {
         next = neighbor(road.at(-1)!, road.at(-2)!)
       if (prev) chain.setPrevVertex(prev)
       if (next) chain.setNextVertex(next)
-      ground.createFixture(chain, { friction: 0.85 })
+      const fixture = ground.createFixture(chain, { friction: 0.85 })
+      this.objectives.registerRoad(fixture, road)
+      this.trace.register(fixture, road)
     }
     const spawn = level.spawn
     const options = { bullet: true, linearVelocity: vec(cfg.initial, 0) }
@@ -204,6 +217,19 @@ export class Ride {
   get posture() {
     return this.motion.body
   }
+  // Read-only cues for the illustrator. None of these participate in scoring or control.
+  get hitSpeed() {
+    return this.impact?.speed ?? 0
+  }
+  get flightSeconds() {
+    return this.airTime
+  }
+  get rotation() {
+    return this.takeoff ? this.frame.angle - this.takeoff.angle : 0
+  }
+  get settled() {
+    return this.balancedTicks * cfg.step >= 0.1
+  }
   get crank() {
     return this.motion.phase
   }
@@ -227,7 +253,7 @@ export class Ride {
   }
   sample(alpha: number) {
     const current = this.snapshot()
-    if (this.status === 'crashed' || this.status === 'victory') return current
+    if (this.status === 'crashed' || this.status === 'victory' || this.status === 'missed') return current
     return current.map((v, i) => blend(this.previous[i], v, alpha))
   }
   private collide(c: Contact) {
@@ -245,6 +271,7 @@ export class Ride {
     const speed = Math.max(0, -Vec2.dot(normal, v) * scale)
     const hit = { point: pixels(wm.points[0]), normal: p(normal.x, normal.y), speed }
     const wheel = body !== this.chassis
+    if (wheel) this.objectives.wheel(first ? b : a, hit.point, hit.normal, this.takeoff?.x, this.airTime, this.frame.x)
     if (wheel && normal.y < -0.18 && speed > (this.wheelHit?.speed ?? 0)) this.wheelHit = hit
     if (this.impact?.cause === 'helmet') return
     if (part === 'helmet' || part === 'torso') {
@@ -270,9 +297,23 @@ export class Ride {
       for (let edge = wheel.getContactList(); edge; edge = edge.next) {
         const c = edge.contact
         if (!c.isTouching() || !c.isEnabled()) continue
-        const n = c.getWorldManifold(null)?.normal
-        if (!n) continue
+        const manifold = c.getWorldManifold(null)
+        if (!manifold) continue
+        const n = manifold.normal
         const sign = c.getFixtureA().getBody() === wheel ? -1 : 1
+        if (sign * n.y < -0.18)
+          this.trace.contact(
+            sign < 0 ? c.getFixtureB() : c.getFixtureA(),
+            sign < 0 ? c.getChildIndexB() : c.getChildIndexA(),
+            manifold.points[0],
+            this.elapsed,
+          )
+        if (this.level.objectives?.checkpoints && sign*n.y < -0.18)
+          this.objectives.support(
+            sign < 0 ? c.getFixtureB() : c.getFixtureA(),
+            sign < 0 ? c.getChildIndexB() : c.getChildIndexA(),
+            pixels(manifold.points[0]),
+          )
         if (sign * n.y < bestY) {
           bestY = sign * n.y
           bestX = sign * n.x
@@ -332,16 +373,21 @@ export class Ride {
     } else {
       const start = this.takeoff
       if (start && this.airTime > 0.14 && Math.hypot(q.x - start.x, q.y - start.y) > 35) {
-        // Planck angles are continuous. Only count backwards rotation in free flight.
+        // Planck angles are continuous. A full rotation must be entirely airborne.
         if (start.angle - q.angle >= 2 * Math.PI) this.pending = 'BACKFLIP!'
+        else if (q.angle - start.angle >= 2 * Math.PI) this.pending = 'FRONTFLIP!'
         else if (this.airTime > 0.38 && this.landing > 0) this.pending = 'NICE LANDING!'
       }
       this.takeoff = undefined
       this.airTime = 0
     }
     const level = tangent !== undefined && Math.cos(q.angle - tangent) > 0.92
-    this.balanced = this.grounded === 2 && level ? this.balanced + cfg.step : 0
-    if (this.pending && this.balanced >= 0.1) {
+    // Support at the start of this tick comes from the last completed
+    // solver step. The impact step cannot contribute a pre-landing tick.
+    this.balancedTicks = this.grounded === 2 && level ? this.balancedTicks + 1 : 0
+    this.objectives.balance(this.balancedTicks)
+    if (this.pending && this.balancedTicks * cfg.step >= 0.1) {
+      if (this.pending !== 'NICE LANDING!') this.safeFlip = true
       this.stunt = { text: this.pending, at: this.elapsed }
       this.pending = undefined
     }
@@ -349,7 +395,7 @@ export class Ride {
   }
   step() {
     const dt = cfg.step
-    if (this.status === 'crashed' || this.status === 'victory') return
+    if (this.status === 'crashed' || this.status === 'victory' || this.status === 'missed') return
     this.previous = this.snapshot()
     if (this.status === 'crashing') {
       this.crashTime += dt
@@ -358,6 +404,9 @@ export class Ride {
       return
     }
     this.elapsed += dt
+    const coin = this.pickedAt === undefined ? this.level.coin : undefined
+    const before = coin && mounted(this.previous, this.posture)
+    const oldHip = transform(this.posture.seat, this.previous[0])
     const incoming = this.velocity
     const tangent = this.support()
     this.flight(tangent)
@@ -401,7 +450,12 @@ export class Ride {
     this.overturned = Math.cos(q.angle) < -0.18 && this.grounded ? this.overturned + dt : 0
     if (this.overturned > 0.12 || this.stalled > cfg.stallSeconds || this.elapsed > 15)
       return this.crash('WHOOPS!', q.angle < -0.45 || incoming.x < 0 ? 'climb' : 'tumble', momentum)
-    // A living rider's hips must be inside the ellipse, even on a flying finish.
-    if (inside(transform(this.posture.seat, q), this.level.goal)) this.status = 'victory'
+    // Resolve impacts first. Sensors cannot impart impulses or award a ragdoll a win.
+    const hip = transform(this.posture.seat,q)
+    if (coin && before && collects(coin,before,mounted(this.snapshot(),this.posture)))
+      this.pickedAt = this.elapsed
+    this.objectives.traverse(oldHip, hip, this.elapsed)
+    if (enters(oldHip,hip,this.level.goal))
+      this.status = this.objectives.missing ? 'missed' : 'victory'
   }
 }

@@ -1,0 +1,88 @@
+{
+  "id": "ride-029",
+  "number": 29,
+  "template": "T04",
+  "difficulty": 3,
+  "category": "clearance",
+  "environment": "rooftops",
+  "origin": {
+    "kind": "generated",
+    "seed": 4015319339,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 312,
+      "width": 204,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 371,
+      "y": 214,
+      "width": 118,
+      "height": 23,
+      "angle": -0.14,
+      "optional": true
+    },
+    {
+      "id": "b",
+      "x": 577,
+      "y": 410,
+      "width": 104,
+      "height": 23,
+      "angle": 0.16,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 749,
+      "y": 309,
+      "width": 136,
+      "height": 23,
+      "angle": 0.15,
+      "optional": true
+    },
+    {
+      "id": "d",
+      "x": 933,
+      "y": 474,
+      "width": 98,
+      "height": 23,
+      "angle": -0.13,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1136,
+      "y": 435,
+      "width": 144,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {},
+  "spawn": {
+    "x": 138,
+    "y": 290
+  },
+  "start": {
+    "x": 51,
+    "y": 252,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1179,
+    "y": 375,
+    "rx": 26,
+    "ry": 60
+  }
+}

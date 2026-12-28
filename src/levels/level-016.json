@@ -1,0 +1,80 @@
+{
+  "id": "ride-016",
+  "number": 16,
+  "template": "T02",
+  "difficulty": 2,
+  "category": "momentum",
+  "environment": "alpine",
+  "origin": {
+    "kind": "generated",
+    "seed": 3765156662,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 457,
+      "width": 214,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 445,
+      "y": 415,
+      "width": 144,
+      "height": 23,
+      "angle": -0.21,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1144,
+      "y": 268,
+      "width": 136,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "b",
+      "start": {
+        "x": 764,
+        "y": 348
+      },
+      "control": {
+        "x": 853,
+        "y": 339
+      },
+      "end": {
+        "x": 950,
+        "y": 262
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {},
+  "spawn": {
+    "x": 148,
+    "y": 435
+  },
+  "start": {
+    "x": 51,
+    "y": 397,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1187,
+    "y": 208,
+    "rx": 26,
+    "ry": 60
+  }
+}

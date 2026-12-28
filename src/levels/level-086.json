@@ -1,0 +1,81 @@
+{
+  "id": "ride-086",
+  "number": 86,
+  "template": "T02",
+  "difficulty": 3,
+  "category": "limited-ink",
+  "environment": "moonlit",
+  "origin": {
+    "kind": "generated",
+    "seed": 633258320,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 470,
+      "width": 212,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "b",
+      "x": 741,
+      "y": 340,
+      "width": 178,
+      "height": 23,
+      "angle": -0.22,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1140,
+      "y": 246,
+      "width": 140,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 369,
+        "y": 468
+      },
+      "control": {
+        "x": 499,
+        "y": 452
+      },
+      "end": {
+        "x": 587,
+        "y": 361
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {},
+  "inkLimit": 636,
+  "spawn": {
+    "x": 146,
+    "y": 448
+  },
+  "start": {
+    "x": 51,
+    "y": 410,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1183,
+    "y": 186,
+    "rx": 26,
+    "ry": 60
+  }
+}

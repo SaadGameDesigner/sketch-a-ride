@@ -16,7 +16,8 @@ import {
   valley,
 } from '../routes'
 import { point as p, type Point } from '../../src/core/math'
-import { catalog } from '../../src/levels/catalog'
+import { loadLevel } from '../../src/levels/level'
+import bridge from '../../src/levels/level-001.json'
 
 declare global {
   interface Window {
@@ -52,7 +53,7 @@ const test = base.extend<{ cleanPage: void }>({
   ],
 })
 async function checkPencil(page: Page) {
-  const cursor = await page.locator('canvas').evaluate(async (canvas) => {
+  const cursor = await page.locator('main > canvas').evaluate(async (canvas) => {
     const style = getComputedStyle(canvas).cursor
     const image = new Image()
     image.src = style.split('"')[1]
@@ -130,6 +131,7 @@ async function start(page: Page, control: string) {
 
 test('pencil draws from its tip and the opening animation is immediately playable', async ({ page }) => {
   await page.goto('/')
+  await page.locator('#play').click()
   await page.waitForFunction(() => window.__rideQA?.().entry > 0.32)
   expect((await qa(page)).state).toBe('intro')
   await capture(page, 'leave-blue')
@@ -140,7 +142,7 @@ test('pencil draws from its tip and the opening animation is immediately playabl
   expect(line.at(-1)).toEqual(p(476, 300))
   await start(page, 'Space')
   await state(page, 'riding')
-  await expect(page.locator('canvas')).toHaveCSS('cursor', 'default')
+  await expect(page.locator('main > canvas')).toHaveCSS('cursor', 'default')
   await page.locator('#stop').click()
   await checkPencil(page)
 })
@@ -388,10 +390,11 @@ test('26–28 | preview runs the built game without a test interface or external
   const urls: string[] = []
   page.on('request', (req) => urls.push(req.url()))
   await page.goto('http://127.0.0.1:4180/')
+  await page.locator('#play').click()
   expect(await page.evaluate(() => typeof window.__rideQA)).toBe('undefined')
   await checkPencil(page)
-  await expect(page.locator('.top button')).toHaveCount(2)
-  await draw(page, [catalog[0].markers])
+  await expect(page.locator('#game .top button')).toHaveCount(3)
+  await draw(page, [loadLevel(bridge).markers])
   await start(page, 'Ride')
   await expect(page.getByRole('button', { name: 'Replay' })).toBeVisible()
   expect(

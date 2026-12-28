@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "currency": "coins",
+  "startingWallet": 0,
+  "rewards": {
+    "firstClear": 20,
+    "optionalPickupsPerLevel": 1,
+    "pickupOnSuccessfulFinish": 10,
+    "firstSafeFlipOnSuccessfulFinish": 5,
+    "maxFlipAwardsPerLevel": 1,
+    "oncePerStableLevelId": true
+  },
+  "ink": {
+    "perLevel": true,
+    "expiry": "next_successful_clear_of_the_same_level",
+    "maxBonusPercentOfBase": 50,
+    "offers": [
+      { "fromPercent": 0, "toPercent": 25, "cost": 60 },
+      { "fromPercent": 0, "toPercent": 50, "cost": 100 },
+      { "fromPercent": 25, "toPercent": 50, "cost": 40 }
+    ],
+    "warningRemainingPercent": 20,
+    "targetLimitedLevelCount": 45,
+    "rolloutTargets": [
+      { "range": [1, 10], "count": 0 },
+      { "range": [11, 20], "count": 2, "include": [11] },
+      { "range": [21, 40], "count": 6 },
+      { "range": [41, 60], "count": 8 },
+      { "range": [61, 80], "count": 10 },
+      { "range": [81, 100], "count": 19, "preserveAuditedBudgets": true }
+    ]
+  },
+  "colors": {
+    "scarf": { "default": "original red", "costPerColor": 150, "colors": [{ "name": "Teal", "hex": "#00AFA6" }, { "name": "Amber", "hex": "#FFB827" }] },
+    "helmet": { "default": "original navy", "costPerColor": 200, "colors": [{ "name": "Indigo", "hex": "#6553A2" }, { "name": "Pine", "hex": "#237265" }] },
+    "bike": { "default": "original red", "costPerColor": 250, "colors": [{ "name": "Cobalt", "hex": "#3267BC" }, { "name": "Tangerine", "hex": "#E87229" }] }
+  }
+}

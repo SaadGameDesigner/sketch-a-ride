@@ -1,20 +1,24 @@
 import type { Game } from '../core/game'
 import { ink, paper, HEIGHT, WIDTH, tuning, red } from '../core/config'
 import { clamp, distance, point as p, type Point } from '../core/math'
+import { type Look, original } from '../core/economy'
+import { paintCoin } from './coin'
+import { goldenSketch } from './gold'
+import { topEdge } from '../levels/stone'
 import { pose } from '../character/pose'
 import { cyclist } from './cyclist'
+import { bubbleSlot, impactArt, stuntAccent } from './comic'
 import { landscape, loadEnvironment } from './landscape'
 import { clipEntrance, paintPortal, portalFrame } from './portals'
 import { line, oval, path, type Pen } from './pen'
 
-function bubble(c: Pen, text: string, x: number, y: number) {
+type Caption = NonNullable<ReturnType<typeof bubbleSlot>> & { width: number }
+function bubble(c: Pen, text: string, slot: Caption) {
   c.save()
   c.font = '700 21px Caveat'
   c.textAlign = 'center'
   c.textBaseline = 'middle'
-  const w = c.measureText(text).width + 31
-  const left = clamp(x - w / 2, 12, WIDTH - w - 12)
-  const tip = clamp(x, left + 19, left + w - 19)
+  const { left, tip, y, width: w } = slot
   c.beginPath()
   c.moveTo(tip + 7, y - 12)
   c.lineTo(tip - 2, y)
@@ -118,9 +122,72 @@ function feedback(c: Pen, g: Game) {
     c.restore()
   }
 }
+function checkmark(c: Pen, x: number, y: number) {
+  oval(c, x, y, 10, 10, '#17855f', 1.8, paper)
+  line(c, [x - 5, y, x - 1, y + 4, x + 5, y - 4], 2.4, paper)
+}
+
+function objectives(c: Pen, g: Game) {
+  const { level, ride, time } = g
+  const rules = level.objectives
+  if (!rules) return
+  c.save()
+  c.textAlign = 'center'
+  c.textBaseline = 'middle'
+  for (const [i, gate] of (rules.checkpoints ?? []).entries()) {
+    const hit = ride?.objectives.active.get(gate.id)
+    const active = hit !== undefined
+    const violet = active
+      ? { rim: '#7144ba', light: '#e5fff4', edge: '#513785', wash: '#67edc3' }
+      : { rim: '#8746d5', light: '#c494ff', edge: '#603297', wash: '#ac7bef' }
+    const frame = portalFrame(gate, 'goal', time, active ? ride!.elapsed - hit : -1)
+    paintPortal(c, frame, false, violet)
+    paintPortal(c, frame, true, violet)
+    const y = gate.y - gate.ry - 12
+    if (active) checkmark(c, gate.x, y)
+    else if (rules.ordered) {
+      oval(c, gate.x, y, 10, 10, '#7044b3', 1.6, paper)
+      c.fillStyle = paper
+      c.font = '700 14px Nunito'
+      c.fillText(String(i + 1), gate.x, y + 1)
+    }
+  }
+  for (const id of new Set([...(rules.requiredBricks ?? []), ...(rules.jumpTargets ?? [])])) {
+    const jump = rules.jumpTargets?.includes(id)
+    const block = level.platforms.find((b) => b.id === id)
+    const top = block ? topEdge(block) : level.meshes.find((m) => m.id === id)!.top
+    const a = top[Math.floor((top.length - 1) / 2)],
+      b = top[Math.floor(top.length / 2)]
+    const x = (a.x + b.x) / 2,
+      y = (a.y + b.y) / 2 + 11
+    if (jump ? ride?.objectives.landed.has(id) : ride?.objectives.touched.has(id)) {
+      checkmark(c, x, y)
+    } else if (jump) {
+      c.beginPath()
+      c.roundRect(x - 28, y - 10, 56, 20, 8)
+      c.fillStyle = ink
+      c.fill()
+      c.font = 'italic 700 16px "Barlow Condensed"'
+      c.fillStyle = paper
+      c.fillText('JUMP', x + 6, y + 1)
+      line(c, [x - 21, y + 4, x - 14, y - 4, x - 14, y + 2, x - 14, y - 4, x - 20, y - 4], 2, '#ffcd52')
+    } else {
+      oval(c, x, y, 9.5, 9.5, '#ffcc4d', 1.7, ink)
+      oval(c, x, y, 4, 4, ink)
+    }
+  }
+  c.restore()
+}
+
 export class Scene {
+  look: Look = original
+  private caption?: Caption
+  private captionUntil = 0
+  private readonly reduced = matchMedia('(prefers-reduced-motion: reduce)')
   private readonly c: Pen
   private readonly back = document.createElement('canvas')
+  readonly safeArea = document.getElementById('sar-viewport')!
+  private viewportKey = ''
   private scale = 1
   private dx = 0
   private dy = 0
@@ -138,8 +205,11 @@ export class Scene {
   }
   setGame(game: Game) {
     this.game = game
+    game.reducedMotion = this.reduced.matches
+    this.captionUntil = 0
+    this.caption = undefined
     this.art = undefined
-    this.resize()
+    if (!this.resize()) this.paintBackground()
     loadEnvironment(game.level.environment)
       .then((image) => {
         if (this.game !== game) return
@@ -149,17 +219,33 @@ export class Scene {
       .catch((error) => console.error('Failed to load environment', game.level.environment, error))
   }
   resize() {
-    const w = this.canvas.clientWidth,
-      h = this.canvas.clientHeight
-    const s = (this.scale = Math.min(w / WIDTH, h / HEIGHT))
-    this.dx = (w - WIDTH * s) / 2
-    this.dy = (h - HEIGHT * s) / 2
-    document.documentElement.style.setProperty('--scale', String(s))
-    const r = (this.resolution = Math.min(devicePixelRatio, 2, Math.sqrt(9000000 / (w * h))))
+    // Measure both rectangles in CSS pixels. Only the backing buffers use device pixels.
+    const rect = this.canvas.getBoundingClientRect()
+    const { width: w, height: h } = rect
+    const safe = this.safeArea.getBoundingClientRect()
+    if (!w || !h || !safe.width || !safe.height) return false
+    const cx = safe.left - rect.left + safe.width / 2
+    const cy = safe.top - rect.top + safe.height / 2
+    const r = Math.min(devicePixelRatio, 2, Math.sqrt(9000000 / (w * h)))
+    const key = [w, h, safe.width, safe.height, cx, cy, r].join('/')
+    if (key === this.viewportKey) return false
+    this.viewportKey = key
+    const s = (this.scale = Math.min(safe.width / WIDTH, safe.height / HEIGHT))
+    this.dx = cx - WIDTH * s / 2
+    this.dy = cy - HEIGHT * s / 2
+    const style = document.documentElement.style
+    style.setProperty('--scale', String(s))
+    style.setProperty('--safe-cx', cx + 'px')
+    style.setProperty('--safe-cy', cy + 'px')
+    style.setProperty('--safe-height', safe.height + 'px')
+    style.setProperty('--extra-x', (safe.width / s - WIDTH) / 2 + 'px')
+    style.setProperty('--extra-y', (safe.height / s - HEIGHT) / 2 + 'px')
+    this.resolution = r
     this.back.width = this.canvas.width = Math.round(w * r)
     this.back.height = this.canvas.height = Math.round(h * r)
     this.paintBackground()
     this.c.lineJoin = this.c.lineCap = 'round'
+    return true
   }
   private paintBackground() {
     const s = this.scale,
@@ -167,7 +253,10 @@ export class Scene {
     const bg = this.back.getContext('2d', { alpha: false })!
     bg.setTransform(s * r, 0, 0, s * r, this.dx * r, this.dy * r)
     bg.lineJoin = bg.lineCap = 'round'
-    landscape(bg, this.game.level, this.dx / s, this.dy / s, this.art)
+    // Cover the outer edges even when the notch is on only one side.
+    const mx = Math.max(this.dx, this.back.width / r - this.dx - WIDTH * s)
+    const my = Math.max(this.dy, this.back.height / r - this.dy - HEIGHT * s)
+    landscape(bg, this.game.level, mx / s, my / s, this.art)
   }
   pointer(e: PointerEvent): Point {
     const rect = this.canvas.getBoundingClientRect()
@@ -185,20 +274,28 @@ export class Scene {
     c.resetTransform()
     c.drawImage(this.back, 0, 0)
     c.setTransform(s * r, 0, 0, s * r, this.dx * r, this.dy * r)
+    const reduced = this.reduced.matches
+    g.reducedMotion = reduced
+    const act = g.reactions
+    if (!reduced && ride?.status === 'crashing' && act.major && act.age < 0.145) {
+      const strength = 1.7 * (1 - act.age / 0.145)
+      const x = strength * Math.sin(act.age * 123)
+      const y = strength * Math.cos(act.age * 98)
+      c.translate(x, y)
+      c.drawImage(
+        this.back,
+        -this.dx / s,
+        -this.dy / s,
+        this.back.width / (r * s),
+        this.back.height / (r * s),
+      )
+    }
     const won = ride?.status === 'victory'
     const start = portalFrame(level.start, 'start', t, g.entryAge)
     const goal = portalFrame(level.goal, 'goal', t, won ? t - g.wonAt : -1)
     paintPortal(c, start)
     paintPortal(c, goal)
-    // Review art only. No trigger, teleport, or change to the victory check.
-    if (import.meta.env.DEV && level.templatePreview && level.objectives?.checkpoints) {
-      const violet = { rim: '#8746d5', light: '#c494ff', edge: '#603297', wash: '#ac7bef' }
-      for (const gate of level.objectives.checkpoints) {
-        const frame = portalFrame(gate, 'goal', t, -1)
-        paintPortal(c, frame, false, violet)
-        paintPortal(c, frame, true, violet)
-      }
-    }
+    objectives(c, g)
     // A fine paper edge separates ink from dark trees, lake water and rooftops.
     const halo = level.environment === 'moonlit' ? '#fffaf0df' : '#fffaf0b0'
     for (const road of book.roads) path(c, road, tuning.inkWidth + 2.6, halo)
@@ -215,7 +312,11 @@ export class Scene {
       oval(c, m.x, m.y, 5.3, 5.3, paper, 2.1, hot ? '#159eae' : ink)
       if (book.roads.some((s) => s[0] === m || s.at(-1) === m)) oval(c, m.x, m.y, 2, 2, ink)
     }
-    if (won) feedback(c, g)
+    if (level.coin && !g.viewOnly) paintCoin(c, g, level.coin, () => {
+      const wallet = document.getElementById('wallet')!.getBoundingClientRect()
+      return p((wallet.left + wallet.width / 2 - this.dx) / s, (wallet.top + wallet.height / 2 - this.dy) / s)
+    })
+    if (won && !reduced) feedback(c, g)
     if (g.exit < 1) {
       const { x, y } = level.spawn
       const wheelOffset = tuning.base / 2
@@ -242,6 +343,8 @@ export class Scene {
         )
       c.save()
       if (g.entry < 1) clipEntrance(c, start)
+      const offset = act.fallOffset
+      if (offset && !reduced) c.translate(offset.x, offset.y)
       if (won && ride) {
         // Only after the physical gate hit, continue the last wheel and pedal
         // motion while the whole articulated bike recedes into the gold opening.
@@ -272,15 +375,37 @@ export class Scene {
         ride?.expression ?? 'calm',
         won ? Math.min(1, g.exit * 4) : 0,
         ride?.limbs ?? [],
+        this.look,
+        won ? undefined : act,
+        reduced,
       )
       c.restore()
     }
     paintPortal(c, start, true)
     paintPortal(c, goal, true)
-    if (ride && !won && !g.result) feedback(c, g)
-    if (!g.result && g.speech && g.speechUntil > t && g.entry >= 1) {
-      if (won) bubble(c, g.speech, level.goal.x, level.goal.y - 100)
-      else bubble(c, g.speech, level.spawn.x + 3, level.spawn.y - 117)
+    if (ride && !won && !g.result) {
+      if (!reduced && ride.status === 'crashing') impactArt(c, g)
+      if (!reduced && ride.stunt) stuntAccent(c, g)
+      feedback(c, g)
+    }
+    if (won) goldenSketch(c, g)
+    if (!won && !g.result && g.speech && g.speechUntil > t && g.entry >= 1 && !book.drawing) {
+      // Pick once. Never move a line to chase the cursor or pop it back up mid-sentence.
+      if (this.captionUntil !== g.speechUntil) {
+        this.captionUntil = g.speechUntil
+        c.save()
+        c.font = '700 21px Caveat'
+        const width = c.measureText(g.speech).width + 31
+        c.restore()
+        const room = g.speechUntil - t
+        const slot = room >= Math.max(0.7, g.speech.length * 0.05) && bubbleSlot(g, width, won)
+        this.caption = slot ? { ...slot, width } : undefined
+      }
+      const q = g.hover,
+        b = this.caption
+      if (b && q && q.x > b.left - 25 && q.x < b.left + b.width + 25 && q.y > b.y - 77 && q.y < b.y + 25)
+        this.caption = undefined
+      if (this.caption) bubble(c, g.speech, this.caption)
     }
   }
 }

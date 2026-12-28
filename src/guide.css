@@ -1,0 +1,154 @@
+#guidance {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#example svg text {
+  font: 700 25px Caveat;
+  fill: var(--ink);
+  text-anchor: middle;
+  stroke-width: 0.45;
+}
+.moving-pencil {
+  transform: translate(116px, -9px);
+}
+#skip-tutorial {
+  position: absolute;
+  width: 82px;
+  right: var(--hud-x);
+  bottom: var(--hud-y);
+  font-size: 23px;
+}
+#skip-tutorial span {
+  margin: 0 0 3px;
+}
+#tip {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: calc(var(--hud-y) + 53px);
+  width: max-content;
+  max-width: 650px;
+  height: auto;
+  min-height: 42px;
+  padding: 6px 16px;
+  background: #fffaf0f5;
+  border: 1.9px solid;
+  box-shadow: 0 2px var(--ink);
+  font: 700 23px/1.14 Caveat;
+}
+#tip::after {
+  content: '×';
+  font: 700 23px/1 Nunito;
+}
+.settings-actions {
+  display: flex;
+  gap: 13px;
+  align-items: end;
+}
+.settings-actions #view-tips {
+  flex: 1;
+  height: 53px;
+  font-size: 23px;
+}
+.settings-actions #settings-done {
+  width: 148px;
+}
+.settings-actions span {
+  margin-right: 0;
+}
+#tips-book {
+  background: #fff9ee;
+  color: var(--ink);
+  border: 3px solid;
+  border-radius: 19px;
+  width: min(510px, 92vw);
+  padding: 14px 21px;
+  box-shadow: 0 5px var(--ink);
+}
+#tips-book::backdrop {
+  background: #17253a63;
+}
+#tips-book h2 {
+  font: italic 700 32px 'Barlow Condensed';
+  margin: 0 auto 10px;
+  text-align: center;
+}
+#tips-list {
+  max-height: min(52vh, 430px);
+  overflow: auto;
+  font: 700 16px/1.38 Nunito;
+  overscroll-behavior: contain;
+}
+#tips-list p {
+  margin: 0 0 10px;
+}
+#tips-list b {
+  display: block;
+  font: italic 700 22px 'Barlow Condensed';
+  color: #416b96;
+}
+#tips-close {
+  margin: 12px auto 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .moving-pencil {
+    animation: demo-pen 3.2s ease-in-out infinite;
+  }
+  .example-dots {
+    animation: demo-dots 3.2s ease-in-out infinite;
+  }
+  .pin-rays {
+    animation: guide-pulse 1.45s ease-in-out infinite;
+  }
+  .try-it {
+    animation: ride-pulse 0.78s ease-in-out 3;
+  }
+}
+@keyframes demo-pen {
+  0%,
+  95%,
+  100% {
+    transform: translate(20px, 0px);
+  }
+  55%,
+  75% {
+    transform: translate(117px, -9px);
+  }
+  83% {
+    transform: translate(113px, -18px);
+  }
+}
+@keyframes demo-dots {
+  0%,
+  100% {
+    clip-path: inset(-10% 98% -10% -10%);
+  }
+  55%,
+  75% {
+    clip-path: inset(-10% -10% -10% -10%);
+  }
+}
+@keyframes guide-pulse {
+  50% {
+    opacity: 0.55;
+    transform: scale(1.16);
+  }
+}
+@keyframes ride-pulse {
+  50% {
+    box-shadow:
+      0 4px var(--ink),
+      0 0 0 6px #ffba39a8;
+  }
+}
+@media (max-width: 940px), (max-height: 520px) {
+  #skip-tutorial {
+    width: 99px;
+    height: 56px;
+    font-size: 27px;
+  }
+  #tip {
+    top: calc(var(--hud-y) + 67px);
+  }
+}

@@ -3,7 +3,7 @@ import review from './templates/environments.json'
 import { environments, type Environment } from './level'
 
 // This module is imported exclusively inside the development branch in main.ts.
-const files = import.meta.glob('./level-*.json', { import: 'default' })
+import { catalog } from './catalog'
 const templates = import.meta.glob('./templates/T??.json', { import: 'default' })
 export async function previewLevel(value: string) {
   if (/^T(0[1-9]|10)$/.test(value)) {
@@ -18,9 +18,24 @@ export async function previewLevel(value: string) {
     return level
   }
   const number = Number(value)
-  const file = files['./level-' + String(number).padStart(3, '0') + '.json']
-  if (!/^\d{1,3}$/.test(value) || !file) throw new Error('No level configuration for ' + value)
-  const level = loadLevel(await file())
-  if (level.number !== number) throw new Error('Level number does not match filename: ' + value)
+  const level = catalog.find((entry) => entry.number === number)
+  if (!/^\d{1,3}$/.test(value) || !level) throw new Error('No level configuration for ' + value)
   return level
+}
+
+// Explicit designer review only. Nothing here writes to browser storage or
+// runs for a numeric level preview, including ?preview=100.
+export function reviewProfile(ending: boolean) {
+  const ids = catalog.map(level => level.id)
+  let value = ending ? JSON.stringify({
+    version: 2,
+    completed: ids,
+    collected: ids.filter((_, i) => i % 4 !== 1),
+    flips: ids.filter((_, i) => i % 5 === 2),
+    wallet: 0,
+  }) : null
+  return {
+    getItem: () => value,
+    setItem: (_key: string, text: string) => { value = text },
+  }
 }

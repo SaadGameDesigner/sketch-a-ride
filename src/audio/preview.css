@@ -1,0 +1,196 @@
+body {
+  background: var(--paper) url('../art/environments/01-alpine.webp') center bottom/cover fixed;
+}
+#audio-lab {
+  width: min(1080px, 94vw);
+  margin: 0 auto;
+  padding: 26px 0 42px;
+  font:
+    700 15px/1.4 Nunito,
+    sans-serif;
+}
+#audio-lab header,
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#audio-lab header {
+  margin-bottom: 26px;
+}
+#audio-lab h1,
+#audio-lab h2 {
+  position: relative;
+  inset: auto;
+  width: max-content;
+  margin: 0;
+  font:
+    italic 700 27px/1.1 'Barlow Condensed',
+    sans-serif;
+}
+#audio-lab h1 {
+  font-size: clamp(36px, 5vw, 52px);
+}
+#audio-lab h1::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  right: 0;
+  width: 56%;
+  height: 9px;
+  border-top: 5px solid #ef4035;
+  border-radius: 60%;
+  transform: rotate(-3deg);
+}
+#audio-lab small,
+#audio-lab a,
+#audio-lab p {
+  color: #425c75;
+}
+#audio-lab .workspace {
+  display: grid;
+  grid-template-columns: 288px 1fr;
+  align-items: start;
+  gap: 22px;
+}
+#audio-lab section,
+#audio-lab aside {
+  position: relative;
+  padding: 15px 20px 18px;
+  background:
+    radial-gradient(circle, #78879924 1px, transparent 1px) 0 0/16px 16px,
+    #fffaf0;
+  border: 2px solid var(--ink);
+  border-radius: 17px 19px 16px 15px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+#audio-lab aside {
+  padding: 22px;
+}
+#audio-lab aside::before {
+  content: '';
+  position: absolute;
+  width: 97px;
+  top: -13px;
+  height: 24px;
+  left: calc(50% - 49px);
+  transform: rotate(-3deg);
+  background: repeating-linear-gradient(-45deg, #fff5cd62 0 3px, transparent 3px 6px), #ffd473dc;
+}
+#audio-lab .groups {
+  display: grid;
+  gap: 14px;
+}
+#audio-lab .samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px 8px;
+  margin-top: 11px;
+}
+#audio-lab button,
+#audio-lab select {
+  width: auto;
+  min-width: 56px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 0 12px;
+  height: 36px;
+  font:
+    italic 700 19px 'Barlow Condensed',
+    sans-serif;
+  touch-action: manipulation;
+}
+#audio-lab select {
+  color: var(--ink);
+  background: white;
+  height: 29px;
+  font-size: 16px;
+}
+#audio-lab button:hover {
+  background: #ffedb8;
+  color: var(--ink);
+}
+#audio-lab button[aria-pressed='true'] {
+  background: #53789e;
+  color: white;
+}
+#audio-lab button:active {
+  box-shadow: none;
+}
+#audio-lab button:focus-visible {
+  outline: 3px dashed #107da5;
+  outline-offset: 3px;
+}
+#audio-lab aside button {
+  width: 100%;
+  margin-top: 12px;
+  height: 41px;
+}
+#audio-lab aside label {
+  display: grid;
+  grid-template-columns: 54px 1fr 42px;
+  align-items: center;
+  gap: 6px;
+  margin-top: 11px;
+}
+#audio-lab input {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  accent-color: #50769c;
+}
+#audio-lab output {
+  text-align: right;
+  font-size: 14px;
+}
+#audio-lab hr {
+  border: 0;
+  border-bottom: 1px dashed #9da6b0;
+  margin: 18px 0;
+}
+#audio-lab p {
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+#audio-lab #now {
+  font:
+    700 23px Caveat,
+    cursive;
+  text-align: center;
+  color: #26695e;
+}
+#audio-lab #silence {
+  color: #a43229;
+}
+@media (min-width: 781px) and (min-height: 685px) {
+  #audio-lab aside {
+    position: sticky;
+    top: 18px;
+  }
+}
+@media (max-width: 780px) {
+  #audio-lab .workspace {
+    grid-template-columns: 1fr;
+  }
+  #audio-lab aside {
+    padding: 16px;
+  }
+  #audio-lab aside label {
+    margin-top: 6px;
+  }
+  #audio-lab header a {
+    font-size: 13px;
+  }
+  #audio-lab #silence {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    width: 106px;
+    z-index: 2;
+  }
+  #audio-lab {
+    padding-bottom: 80px;
+  }
+}

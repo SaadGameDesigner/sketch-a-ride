@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { Notebook } from '../../src/drawing/roads'
-import { migrated as one } from '../../src/levels/catalog'
+import { migrated as one } from '../fixtures/legacy'
 import { distance, point as p } from '../../src/core/math'
 import { a, b, c, d, draw, continuous, gaps } from '../routes'
 

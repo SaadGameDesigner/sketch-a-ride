@@ -1,0 +1,70 @@
+{
+  "id": "ride-031",
+  "number": 31,
+  "template": "T01",
+  "difficulty": 2,
+  "category": "contact",
+  "environment": "rooftops",
+  "origin": {
+    "kind": "generated",
+    "seed": 732666953,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 356,
+      "width": 208,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 535,
+      "y": 362,
+      "width": 201,
+      "height": 23,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1140,
+      "y": 363,
+      "width": 140,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "requiredBricks": [
+      "a"
+    ]
+  },
+  "dialogue": {
+    "intro": [
+      "Roll over the gold dot!"
+    ]
+  },
+  "spawn": {
+    "x": 142,
+    "y": 334
+  },
+  "start": {
+    "x": 51,
+    "y": 296,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1183,
+    "y": 303,
+    "rx": 26,
+    "ry": 60
+  }
+}

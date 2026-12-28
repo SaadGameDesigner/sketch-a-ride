@@ -1,0 +1,802 @@
+[
+  {
+    "number": "001",
+    "id": "first-bridge",
+    "verified": true,
+    "digest": "4706011d619b8596a075768c3f104232514e63a18b8def1b627f3d4ce25d8416",
+    "seconds": 2.817,
+    "ink": 940
+  },
+  {
+    "number": "002",
+    "id": "ride-002",
+    "verified": true,
+    "digest": "01e3b04a16018dd6a836d26efaff972dd4ae7a14d4bb0efd84ea4f38d2a4a4a2",
+    "seconds": 2.942,
+    "ink": 735.35
+  },
+  {
+    "number": "003",
+    "id": "alpine-crossing",
+    "verified": true,
+    "digest": "82d30cac602681ab588481cb17133ac77b969acc77ff7ca1e3237bc8d6ce01ae",
+    "seconds": 2.867,
+    "ink": 733.17
+  },
+  {
+    "number": "004",
+    "id": "ride-004",
+    "verified": true,
+    "digest": "8368027303740d0bcc47b125021f34f51acc0c8d29ee08ca45d4161bc586f6fa",
+    "seconds": 2.408,
+    "ink": 526.63
+  },
+  {
+    "number": "005",
+    "id": "ride-005",
+    "verified": true,
+    "digest": "ded3e378c9787d09ddad1c6ccad77c596b47893d42f73f64535337837a9da5dc",
+    "seconds": 2.842,
+    "ink": 942.77
+  },
+  {
+    "number": "006",
+    "id": "ride-006",
+    "verified": true,
+    "digest": "68b9b0d2272bc0c4868bd61ff5fe907987ce32dad1dde651b6a33e8d43448be0",
+    "seconds": 2.7,
+    "ink": 967.39
+  },
+  {
+    "number": "007",
+    "id": "ride-007",
+    "verified": true,
+    "digest": "cb843dcbbc37b044aabf7a04ed7a2c21565fd48b56a97cd01409446d92bb0a20",
+    "seconds": 3.008,
+    "ink": 594.18
+  },
+  {
+    "number": "008",
+    "id": "ride-008",
+    "verified": true,
+    "digest": "45f4a56095745cd9b088812b9adb1b2835725b430c3b7553cfbbcc54c3f191f2",
+    "seconds": 3.017,
+    "ink": 598.7
+  },
+  {
+    "number": "009",
+    "id": "ride-009",
+    "verified": true,
+    "digest": "a05859e4af476640c1fc72f89343c78cc84cb9343503d5520ad4fd8dce702db9",
+    "seconds": 2.658,
+    "ink": 509.75
+  },
+  {
+    "number": "010",
+    "id": "ride-010",
+    "verified": true,
+    "digest": "4872e47505f510f9b78d726e80c4a4dc8a06f0f0728ca85a960748ce457e07d7",
+    "seconds": 2.833,
+    "ink": 651.16
+  },
+  {
+    "number": "011",
+    "id": "ride-011",
+    "verified": true,
+    "digest": "0a76ad958b37bb7a98744f0c75e619367f80ee80750a9673978900d30da38210",
+    "seconds": 2.867,
+    "ink": 785.3
+  },
+  {
+    "number": "012",
+    "id": "ride-012",
+    "verified": true,
+    "digest": "dc04bb5b1c46279bfd1385cec448c9f6789aff3c30d089b19f8a6e1523c82e47",
+    "seconds": 2.267,
+    "ink": 589.14
+  },
+  {
+    "number": "013",
+    "id": "ride-013",
+    "verified": true,
+    "digest": "8c75a3f70baa9cf269185f6bdd0343e97d28ea8d083b642428284754a9bbde34",
+    "seconds": 3.167,
+    "ink": 732.57
+  },
+  {
+    "number": "014",
+    "id": "ride-014",
+    "verified": true,
+    "digest": "e10b2bb154171c5ec3b84256d822b1f1d70aa0d43929794dbabb5c4af82d6e9f",
+    "seconds": 2.667,
+    "ink": 673.36
+  },
+  {
+    "number": "015",
+    "id": "ride-015",
+    "verified": true,
+    "digest": "b0d08af59c40163d96384dab9bd52cfbc5bdfe3c8035d5def90f48fb442bd13d",
+    "seconds": 3.05,
+    "ink": 430.98
+  },
+  {
+    "number": "016",
+    "id": "ride-016",
+    "verified": true,
+    "digest": "fab41e3442cc6176063ea154a5bc37ab41607d659da78c3767e0bedeb4673447",
+    "seconds": 3.183,
+    "ink": 612.27
+  },
+  {
+    "number": "017",
+    "id": "ride-017",
+    "verified": true,
+    "digest": "f8ec8e4d47a6f4efe7a0ceda6b24dace0ce4f781c1b43e035ad42b219557a06f",
+    "seconds": 2.483,
+    "ink": 657.85
+  },
+  {
+    "number": "018",
+    "id": "ride-018",
+    "verified": true,
+    "digest": "9454a9ab1b85c4f5dc7e06bff568cd5c1777594010b48a191a7fe483007cb52a",
+    "seconds": 2.925,
+    "ink": 570.04
+  },
+  {
+    "number": "019",
+    "id": "ride-019",
+    "verified": true,
+    "digest": "52228a93e547a2a7ada0b5a0da3674a8f2e1c476eb21d5c42747d79f273355db",
+    "seconds": 3.283,
+    "ink": 987.33
+  },
+  {
+    "number": "020",
+    "id": "ride-020",
+    "verified": true,
+    "digest": "282c5e6439cf8b2b2a068592f92778ecb4c0256e7a993bc2cd3e3eb14fd5ef85",
+    "seconds": 3.1,
+    "ink": 475.44
+  },
+  {
+    "number": "021",
+    "id": "ride-021",
+    "verified": true,
+    "digest": "aca876ce6d894e2865d2edc40fb37a0a89c09737267f4c693457a021f2aa6aa0",
+    "seconds": 2.517,
+    "ink": 964.15
+  },
+  {
+    "number": "022",
+    "id": "ride-022",
+    "verified": true,
+    "digest": "f6676b5726fbcf051bc67b4ea987d51dde2231c623a81df0171b055c20b1e960",
+    "seconds": 2.942,
+    "ink": 960.5
+  },
+  {
+    "number": "023",
+    "id": "ride-023",
+    "verified": true,
+    "digest": "3dcd8f8fd8db44b1b9e3092db038450e5468b0cc931b9d836be7e017a9f9d44f",
+    "seconds": 2.525,
+    "ink": 657.33
+  },
+  {
+    "number": "024",
+    "id": "ride-024",
+    "verified": true,
+    "digest": "ad1de9dcf8565d761666136d48653c3135379f42e54aa8f063347bc5477a3543",
+    "seconds": 3.075,
+    "ink": 884.11
+  },
+  {
+    "number": "025",
+    "id": "ride-025",
+    "verified": true,
+    "digest": "8dde424f8c8c5db132da52ed6e586d0b0eb6dfc4c80d767610e81a9a726f7235",
+    "seconds": 2.95,
+    "ink": 1067.79
+  },
+  {
+    "number": "026",
+    "id": "ride-026",
+    "verified": true,
+    "digest": "f326b5262b9ffd40e4e30fa59b101791c890fb748ce1b9ce653e22372c2b497b",
+    "seconds": 3.25,
+    "ink": 645.61
+  },
+  {
+    "number": "027",
+    "id": "ride-027",
+    "verified": true,
+    "digest": "d96bd8348c928d992e75fe03bded36738c4281c9d005fd894335c08e8dcd658d",
+    "seconds": 4.1,
+    "ink": 509
+  },
+  {
+    "number": "028",
+    "id": "ride-028",
+    "verified": true,
+    "digest": "840a2e9f40969e03952ded88cad926fb21e62e95132e1e241e7eab2aad9fd1b8",
+    "seconds": 3.45,
+    "ink": 863.88
+  },
+  {
+    "number": "029",
+    "id": "ride-029",
+    "verified": true,
+    "digest": "d4f182a5b424ed218b8e94332fe67e568b7af747397e9cbfc2173d696df4c6d6",
+    "seconds": 2.583,
+    "ink": 765.71
+  },
+  {
+    "number": "030",
+    "id": "ride-030",
+    "verified": true,
+    "digest": "5e465c782d12c14549b75843904a05cb41f1cc94b1769c251822534b6a627926",
+    "seconds": 2.975,
+    "ink": 749.92
+  },
+  {
+    "number": "031",
+    "id": "ride-031",
+    "verified": true,
+    "digest": "d791d68e6fa8096c9737937600ecae8af2dc6142bd0be3d37e45e2be696cc611",
+    "seconds": 2.792,
+    "ink": 731.06
+  },
+  {
+    "number": "032",
+    "id": "ride-032",
+    "verified": true,
+    "digest": "cdf4485d3f4e5ced7291e4fec73bc6632f86fcedc40f610e9fa2661116251e89",
+    "seconds": 3.508,
+    "ink": 707.71
+  },
+  {
+    "number": "033",
+    "id": "ride-033",
+    "verified": true,
+    "digest": "f44d99bb945026991439ee32017078942b4e04cdaffb341f6cf724ecb035864c",
+    "seconds": 2.308,
+    "ink": 543.11
+  },
+  {
+    "number": "034",
+    "id": "ride-034",
+    "verified": true,
+    "digest": "f5087768625982d97e6d9ae328f738014dd1265d787459097b3c135e13cba963",
+    "seconds": 3.425,
+    "ink": 591.14
+  },
+  {
+    "number": "035",
+    "id": "ride-035",
+    "verified": true,
+    "digest": "37d74ad847b98549a6b341eaa7da9a71829c817b58fbbd71372e5b624630e44e",
+    "seconds": 2.967,
+    "ink": 484.69
+  },
+  {
+    "number": "036",
+    "id": "ride-036",
+    "verified": true,
+    "digest": "8823d71f09faee6a931be9a51122c34cf5ea1effbdcae86f05eb1bb3456ccfac",
+    "seconds": 2.842,
+    "ink": 673.59
+  },
+  {
+    "number": "037",
+    "id": "ride-037",
+    "verified": true,
+    "digest": "e627f7c8544c4617e60794f56f6d47e4f78b070a7da552425182f37e9983f8fa",
+    "seconds": 2.933,
+    "ink": 803.24
+  },
+  {
+    "number": "038",
+    "id": "ride-038",
+    "verified": true,
+    "digest": "53b8fa0a7b75da0ff714d554852b90b18741d468aae72e863619bcdf06183be5",
+    "seconds": 2.8,
+    "ink": 737.22
+  },
+  {
+    "number": "039",
+    "id": "ride-039",
+    "verified": true,
+    "digest": "a2510e1e12272655f24144422db0d98f6de16e5bc3e8193d542323cdd3e3518b",
+    "seconds": 2.992,
+    "ink": 654.7
+  },
+  {
+    "number": "040",
+    "id": "ride-040",
+    "verified": true,
+    "digest": "de2ab47e9ab19bb629eaab17ed29f26b0b59c181634a45a2a773d612727aed01",
+    "seconds": 2.833,
+    "ink": 612.1
+  },
+  {
+    "number": "041",
+    "id": "ride-041",
+    "verified": true,
+    "digest": "50cfdd358cf227af0344ac25a14dd304faa35b862bbe4331e5b9527b1f001a66",
+    "seconds": 2.758,
+    "ink": 767.77
+  },
+  {
+    "number": "042",
+    "id": "ride-042",
+    "verified": true,
+    "digest": "20056af6cfc86512d2049831d3b1464af21fd1dbea2a2f3bc1ae1cc4e0b5b552",
+    "seconds": 2.933,
+    "ink": 704.56
+  },
+  {
+    "number": "043",
+    "id": "ride-043",
+    "verified": true,
+    "digest": "b30d4a34c010edbdd947d8e6a2cbe8170a3646a282aac36e9f1963674997b2d9",
+    "seconds": 2.633,
+    "ink": 647.1
+  },
+  {
+    "number": "044",
+    "id": "ride-044",
+    "verified": true,
+    "digest": "c609b4f6412017a4a59197c341409dfe772a8c4852e7873f3404cae9928e4d65",
+    "seconds": 3.425,
+    "ink": 664.91
+  },
+  {
+    "number": "045",
+    "id": "ride-045",
+    "verified": true,
+    "digest": "b7bdfc919499f0f5e0a0e42ba9ac67368289f3513cff631d54b11acbccca4d88",
+    "seconds": 2.967,
+    "ink": 468.08
+  },
+  {
+    "number": "046",
+    "id": "ride-046",
+    "verified": true,
+    "digest": "3f1fbd66067f3d5b9455bac20dc235d183d3e8aedefae3581c85cd973e5fe25d",
+    "seconds": 3.208,
+    "ink": 532.92
+  },
+  {
+    "number": "047",
+    "id": "ride-047",
+    "verified": true,
+    "digest": "8cdf7fe593aa2b3fcea136f73c2ccf8fec655bf6d4bed070fb572aaa4c508733",
+    "seconds": 2.925,
+    "ink": 760.05
+  },
+  {
+    "number": "048",
+    "id": "ride-048",
+    "verified": true,
+    "digest": "767dc2cdc8fce4db0c5df0654873ec92397fc74aa6c76e19c6b86f2772d7d69a",
+    "seconds": 2.8,
+    "ink": 565.78
+  },
+  {
+    "number": "049",
+    "id": "ride-049",
+    "verified": true,
+    "digest": "c77c545ef5496809ff6f5502733e0a009d04d37d6de45c914719168e32bd1391",
+    "seconds": 3.833,
+    "ink": 825.46
+  },
+  {
+    "number": "050",
+    "id": "ride-050",
+    "verified": true,
+    "digest": "a9a5bdb54272d283f60bbc92ea811927d10823c56b050cc8ec744c8d95a8dbbb",
+    "seconds": 3.217,
+    "ink": 711.31
+  },
+  {
+    "number": "051",
+    "id": "ride-051",
+    "verified": true,
+    "digest": "6a7f2ccad27a6be2642d3d1167e721aafad5d3a8572129dfa225e79d6874cb48",
+    "seconds": 2.658,
+    "ink": 335.28
+  },
+  {
+    "number": "052",
+    "id": "ride-052",
+    "verified": true,
+    "digest": "582da5523c0356bc8e674cc1c0436be2d6f370f79b674c77df66216ebac88453",
+    "seconds": 2.458,
+    "ink": 404.88
+  },
+  {
+    "number": "053",
+    "id": "ride-053",
+    "verified": true,
+    "digest": "403cc50c039749ccccfaa37bc357b6b3cbd9cae56cc32ff4d1e8222c3d15938b",
+    "seconds": 2.808,
+    "ink": 383.08
+  },
+  {
+    "number": "054",
+    "id": "ride-054",
+    "verified": true,
+    "digest": "074cbff4857762424a55a7aa5ff91be37da45a80b93bda13f923026aa1f9a25e",
+    "seconds": 2.708,
+    "ink": 342.68
+  },
+  {
+    "number": "055",
+    "id": "ride-055",
+    "verified": true,
+    "digest": "c31773a4fe6dfb120c62b619c91062c0386515bad6f20226e8f768b430caf464",
+    "seconds": 2.783,
+    "ink": 208.16
+  },
+  {
+    "number": "056",
+    "id": "ride-056",
+    "verified": true,
+    "digest": "945e7403325d7a734b74441ccba0ab7e49476c8825937f5c0445713eff81687c",
+    "seconds": 2.683,
+    "ink": 553.12
+  },
+  {
+    "number": "057",
+    "id": "ride-057",
+    "verified": true,
+    "digest": "54b87d580478d7e30d59b4a84cd3fdb37184f6be6079f03967d1696c169696a8",
+    "seconds": 3.183,
+    "ink": 474.6
+  },
+  {
+    "number": "058",
+    "id": "ride-058",
+    "verified": true,
+    "digest": "54a8991d7b0208f84512ed00610e00da74875532f71779960528385923b9f93b",
+    "seconds": 2.433,
+    "ink": 392.74
+  },
+  {
+    "number": "059",
+    "id": "ride-059",
+    "verified": true,
+    "digest": "bde2cc88a238b2b1e85ac411bbd32023337678883959df79fa7b11433108cbe0",
+    "seconds": 2.808,
+    "ink": 354.26
+  },
+  {
+    "number": "060",
+    "id": "ride-060",
+    "verified": true,
+    "digest": "2534377858ed2085cff2824c43640627abbe66568a6686fa709dcc31c5039679",
+    "seconds": 3.05,
+    "ink": 386.58
+  },
+  {
+    "number": "061",
+    "id": "ride-061",
+    "verified": true,
+    "digest": "9a3cff3938c6e0846c65e950688ee3d5f8b8fb234271438cbf29c01cd7bdd9c8",
+    "seconds": 2.475,
+    "ink": 504.36
+  },
+  {
+    "number": "062",
+    "id": "ride-062",
+    "verified": true,
+    "digest": "336e9219d4a8ba18218cae2b3f6548cd0717758458376b876b7bf21c8d176813",
+    "seconds": 3.008,
+    "ink": 563.03
+  },
+  {
+    "number": "063",
+    "id": "ride-063",
+    "verified": true,
+    "digest": "aa117228bf36755925fdc384429f9aeb3b19d3b551df7e8c49796e5716fd5cd5",
+    "seconds": 2.908,
+    "ink": 620.83
+  },
+  {
+    "number": "064",
+    "id": "ride-064",
+    "verified": true,
+    "digest": "052e0cfe8db51363b40503678b0a24f2c4a4fb27f2295709f555f55479a4faea",
+    "seconds": 2.492,
+    "ink": 314.1
+  },
+  {
+    "number": "065",
+    "id": "ride-065",
+    "verified": true,
+    "digest": "85e0b57f6d2208fbd4ed7cb54489c0534089ea83c6dc4118e0dcc29e4d116440",
+    "seconds": 3.017,
+    "ink": 342.87
+  },
+  {
+    "number": "066",
+    "id": "ride-066",
+    "verified": true,
+    "digest": "6a6a42ee1cb4f5b6f6a72b570087dfb85b4ab68fe2d77a82738c387bf579ff43",
+    "seconds": 2.742,
+    "ink": 428.1
+  },
+  {
+    "number": "067",
+    "id": "ride-067",
+    "verified": true,
+    "digest": "58710acb59dc7606aae9f1ba6e9174cb31fa4b72827386051e7387c2f56c0b85",
+    "seconds": 3.567,
+    "ink": 454.18
+  },
+  {
+    "number": "068",
+    "id": "ride-068",
+    "verified": true,
+    "digest": "bca05816cbcc26e41fe6a1c7e6b0071585a1d5e5fa8cb20d1c5c1ccc357288a8",
+    "seconds": 2.8,
+    "ink": 460.93
+  },
+  {
+    "number": "069",
+    "id": "ride-069",
+    "verified": true,
+    "digest": "d3b5710222cfa43ee75d12bff73550442b3b31155f45eb33c459a20107869bb4",
+    "seconds": 3.483,
+    "ink": 385.99
+  },
+  {
+    "number": "070",
+    "id": "ride-070",
+    "verified": true,
+    "digest": "43756642d2a0474199c6cbccee1ed066cb1f77299b5d59a909e0205313036cae",
+    "seconds": 2.592,
+    "ink": 419.17
+  },
+  {
+    "number": "071",
+    "id": "ride-071",
+    "verified": true,
+    "digest": "393d8393f31473fd72fd146acaeb8c30f3cfd85998b3964abdcd69a2560e59ab",
+    "seconds": 2.767,
+    "ink": 614.79
+  },
+  {
+    "number": "072",
+    "id": "ride-072",
+    "verified": true,
+    "digest": "8020c1f81702f0f659c380465c2fc65d97f97c19b658bc6252ee88a7e86010e7",
+    "seconds": 2.617,
+    "ink": 556.84
+  },
+  {
+    "number": "073",
+    "id": "ride-073",
+    "verified": true,
+    "digest": "f1e2000c05b3cd88064a96f3bcc5c64ee5bcd8902bac674152daf8d6e3023ca8",
+    "seconds": 3.108,
+    "ink": 744.1
+  },
+  {
+    "number": "074",
+    "id": "ride-074",
+    "verified": true,
+    "digest": "fcf7e5c910e8d0012cda190d7cab70ad8bcb66837990d10a1a1007df6971a293",
+    "seconds": 3.383,
+    "ink": 507.04
+  },
+  {
+    "number": "075",
+    "id": "ride-075",
+    "verified": true,
+    "digest": "c3e5925fd921c810779a3648eff27101ffcc4b42e8bb49bc9d270d23c69946e0",
+    "seconds": 2.767,
+    "ink": 420.19
+  },
+  {
+    "number": "076",
+    "id": "ride-076",
+    "verified": true,
+    "digest": "722d0a95f06f10f6b536d1119045938c49fb4157b40720db7392181f7edaa844",
+    "seconds": 3.95,
+    "ink": 433.46
+  },
+  {
+    "number": "077",
+    "id": "ride-077",
+    "verified": true,
+    "digest": "670c3785df77ab2a073b643ae6b116677b6d54df7f3ed8653dc98664151b7243",
+    "seconds": 3.108,
+    "ink": 489.09
+  },
+  {
+    "number": "078",
+    "id": "ride-078",
+    "verified": true,
+    "digest": "5b66ee6cddba23da9fa1970f83292aa64dd105639e475066e872ce39c68b1d1e",
+    "seconds": 2.775,
+    "ink": 453.61
+  },
+  {
+    "number": "079",
+    "id": "ride-079",
+    "verified": true,
+    "digest": "5315184a6d4e53f1eb12654e537d246ada8f6918c707e09807a3a1be63c57772",
+    "seconds": 2.892,
+    "ink": 466.5
+  },
+  {
+    "number": "080",
+    "id": "ride-080",
+    "verified": true,
+    "digest": "fa03b21916a2e4fe360b8b6f9b098b0028f29a681efed3c102026a707fed171c",
+    "seconds": 3.067,
+    "ink": 349.31
+  },
+  {
+    "number": "081",
+    "id": "ride-081",
+    "verified": true,
+    "digest": "1614a423725ec1e5c884622746742f5a425c16044fe9e7b0264b8af7cce30182",
+    "seconds": 2.717,
+    "ink": 676.47
+  },
+  {
+    "number": "082",
+    "id": "ride-082",
+    "verified": true,
+    "digest": "e3f26f703165f24a7d2527df1945d7b1a310b77234000a2116630e48e10df07e",
+    "seconds": 2.892,
+    "ink": 542.07
+  },
+  {
+    "number": "083",
+    "id": "ride-083",
+    "verified": true,
+    "digest": "6e3ca63eae7055d0a99cebe90e9c59cc44f6b347bd4abd598a1fa0d6510acbdc",
+    "seconds": 3.1,
+    "ink": 448.9
+  },
+  {
+    "number": "084",
+    "id": "ride-084",
+    "verified": true,
+    "digest": "b989ffe9b3e46699fbf47b62038e0bf77e247ceba0e5cca00c1bc395550e00d3",
+    "seconds": 2.425,
+    "ink": 567.36
+  },
+  {
+    "number": "085",
+    "id": "ride-085",
+    "verified": true,
+    "digest": "3217e9f5e7951fc8df64b793fc7db907fc652464ec4729a14e767cf6302217c6",
+    "seconds": 3.442,
+    "ink": 632.35
+  },
+  {
+    "number": "086",
+    "id": "ride-086",
+    "verified": true,
+    "digest": "dfd2ec412741f9cbeb89140db78d7c5de7a3fb0a6cd3c338b297050ce3669fe2",
+    "seconds": 3.3,
+    "ink": 548.4
+  },
+  {
+    "number": "087",
+    "id": "ride-087",
+    "verified": true,
+    "digest": "e1067d4c28c6a7f7fe72bcbc0c0c96cc4d55c6687968d0d5fcd0281f8b285e62",
+    "seconds": 3.3,
+    "ink": 767.67
+  },
+  {
+    "number": "088",
+    "id": "ride-088",
+    "verified": true,
+    "digest": "d477e0f7d2c763e6dd5d340b76a8937bdbd1308e8098165f5b9201ff82b20a30",
+    "seconds": 2.883,
+    "ink": 391.87
+  },
+  {
+    "number": "089",
+    "id": "ride-089",
+    "verified": true,
+    "digest": "cea87d8056d1f97ebeb78fd61e1bf64606573aca2137240c017327c57242dd7c",
+    "seconds": 3.2,
+    "ink": 643.9
+  },
+  {
+    "number": "090",
+    "id": "ride-090",
+    "verified": true,
+    "digest": "620e9f6a0f5188ab044607fa09525caf34d2e4728c33e166b93f2b78ab2f5f8c",
+    "seconds": 2.733,
+    "ink": 514.48
+  },
+  {
+    "number": "091",
+    "id": "ride-091",
+    "verified": true,
+    "digest": "b4893389defd56a2a1e3dc306c1b3aa93e69b159b94478c834c34545109244f8",
+    "seconds": 3.258,
+    "ink": 458.98
+  },
+  {
+    "number": "092",
+    "id": "ride-092",
+    "verified": true,
+    "digest": "c2293957bccdfc9efb2aa91707203a466921011dcc8ea4ea204078f2b6f5c02a",
+    "seconds": 2.933,
+    "ink": 351.5
+  },
+  {
+    "number": "093",
+    "id": "ride-093",
+    "verified": true,
+    "digest": "b488619ef6ba640102e88abde4b17b1e29a2e3818ecf56d6ad633190d2029b46",
+    "seconds": 3.475,
+    "ink": 444.37
+  },
+  {
+    "number": "094",
+    "id": "ride-094",
+    "verified": true,
+    "digest": "5443f60f540a17f224e4ec4a6dc8d63f34124f1a819ab2cb23845dd5c5ab0520",
+    "seconds": 2.95,
+    "ink": 719.13
+  },
+  {
+    "number": "095",
+    "id": "ride-095",
+    "verified": true,
+    "digest": "a041dbb4a40c7f70ae10c44948cb8f9d4ef53dfcc580d64619a7d46a6b5fe013",
+    "seconds": 3.017,
+    "ink": 681.2
+  },
+  {
+    "number": "096",
+    "id": "ride-096",
+    "verified": true,
+    "digest": "9c12372123cd2f7004b3383551ff0bb2c5cc7c7f485718a61f0a237505dfd23d",
+    "seconds": 4.092,
+    "ink": 340.46
+  },
+  {
+    "number": "097",
+    "id": "ride-097",
+    "verified": true,
+    "digest": "2344dbde932cb3e03493d1e4855067168f44f7ae9cec9e4a2c4064702fd4ef5d",
+    "seconds": 2.8,
+    "ink": 244.74
+  },
+  {
+    "number": "098",
+    "id": "ride-098",
+    "verified": true,
+    "digest": "7037a21d28ded91dc9228c8191b55ad5ee386df1a34acd8b28dcac6c9fbeccba",
+    "seconds": 3.325,
+    "ink": 600.66
+  },
+  {
+    "number": "099",
+    "id": "ride-099",
+    "verified": true,
+    "digest": "72eccf5f2978973c7faa778f5411fa9354e4a87682c07df08606ac6007e1c046",
+    "seconds": 2.775,
+    "ink": 422.29
+  },
+  {
+    "number": "100",
+    "id": "ride-100",
+    "verified": true,
+    "digest": "fee4db44a4681afc5c60144e35438c981b11c5a56a16ddb293925345290ad489",
+    "seconds": 2.942,
+    "ink": 267.98
+  }
+]

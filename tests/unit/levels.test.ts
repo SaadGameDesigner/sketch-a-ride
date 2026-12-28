@@ -1,8 +1,9 @@
 import { expect, it, vi } from 'vitest'
-import { campaign, migrated } from '../../src/levels/catalog'
+import { campaign } from '../../src/levels/catalog'
+import { migrated } from '../fixtures/legacy'
 import { loadLevel } from '../../src/levels/level'
 import { LevelManager, Progression } from '../../src/levels/manager'
-import data from '../../src/levels/level-003.json'
+import data from '../fixtures/phase2.json'
 
 const audio = { play() {} }
 const storage = () => {

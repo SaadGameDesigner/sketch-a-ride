@@ -3,6 +3,36 @@ import { tuning } from '../core/config'
 
 export type Road = Point[]
 
+export function inkUsed(roads: Road[]) {
+  let length = 0
+  for (const road of roads)
+    for (let i = 1; i < road.length; i++) length += distance(road[i-1], road[i])
+  return length
+}
+
+// Clip only the new ink, including a partial final segment. Never move a pin
+// or discard previous strokes when a snapped section exceeds the allowance.
+function fit(sections: Road[], left: number) {
+  if (!Number.isFinite(left)) return sections
+  const result: Road[] = []
+  for (const section of sections) {
+    const road = [section[0]]
+    for (const q of section.slice(1)) {
+      const a = road.at(-1)!
+      const length = distance(a, q)
+      if (length > left) {
+        if (left > 0.3) road.push(between(a, q, left / length))
+        if (road.length > 1) result.push(road)
+        return result
+      }
+      road.push(q)
+      left -= length
+    }
+    if (road.length > 1) result.push(road)
+  }
+  return result
+}
+
 // Pinned endpoints stay exact. All other samples get a short symmetric filter.
 // Both the renderer and the physics chain consume the resulting polyline.
 function smooth(points: Road) {
@@ -43,7 +73,20 @@ export class Notebook {
   private lastPin?: Point
   private snap = true
   private radius = tuning.snap
-  constructor(readonly markers: Point[]) {}
+  constructor(readonly markers: Point[], public limit = Infinity) {}
+
+  // A winning boosted sketch may still be replayed in full. Returning to
+  // editing restores the base allowance, including every undo snapshot.
+  expire(limit: number) {
+    this.limit = limit
+    const within = (roads: Road[]) => inkUsed(roads) > limit ? fit(roads, limit) : roads
+    this.roads = within(this.roads)
+    this.history = this.history.map(within)
+  }
+
+  get remaining() {
+    return Number.isFinite(this.limit) ? Math.max(0, this.limit - inkUsed(this.roads)) : Infinity
+  }
 
   get canUndo() {
     return this.history.length > 0
@@ -52,7 +95,7 @@ export class Notebook {
     return !!this.origin
   }
   get preview() {
-    return this.tail ? [...this.raw, this.tail] : []
+    return this.tail ? fit([[...this.raw, this.tail]], this.remaining)[0] ?? [] : []
   }
   nearby(p: Point, radius = tuning.snap) {
     return this.markers.find((m) => distance(m, p) <= radius)
@@ -104,7 +147,8 @@ export class Notebook {
         if (segment.length > 1) sections.push(segment)
         from = i
       }
-      if (sections.length) this.commit([...this.roads, ...sections])
+      const added = fit(sections, this.remaining)
+      if (added.length) this.commit([...this.roads, ...added])
     }
     this.cancel()
   }

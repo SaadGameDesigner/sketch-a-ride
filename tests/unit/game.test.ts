@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { Game } from '../../src/core/game'
-import { migrated as one } from '../../src/levels/catalog'
+import { migrated as one } from '../fixtures/legacy'
 import { a, b, gaps } from '../routes'
 
 function session() {
@@ -29,8 +29,9 @@ it('shows a failure comment only on the corresponding edit, never after a later 
   for (let i = 0; i < 400; i++) game.step()
   expect(game.state).toBe('victory')
   expect(one.dialogue.win).toContain(game.speech)
-  expect(cues.filter((c) => c === 'bell')).toHaveLength(1)
-  expect(cues.filter((c) => c === 'bonk')).toHaveLength(1)
+  expect(cues.filter((c) => c === 'portal.gold')).toHaveLength(1)
+  expect(cues.filter((c) => c === 'bike.bell')).toHaveLength(2)
+  expect(cues.filter((c) => c === 'crash.fall')).toHaveLength(1)
   game.edit()
   expect(game.speech).toBe('')
   expect(game.ride).toBeUndefined()
@@ -70,7 +71,7 @@ it('only starts the exit after physical victory and clears it on replay', () => 
   expect(game.exit).toBe(1)
   expect(game.result).toBe('win')
   expect(game.ride!.frame).toEqual(atGate)
-  expect(cues.filter((c) => c === 'portal')).toHaveLength(1)
+  expect(cues.filter((c) => c === 'portal.gold')).toHaveLength(1)
   game.start()
   expect(game.state).toBe('entering')
   expect(game.entry).toBe(0)
@@ -112,7 +113,7 @@ it('fast retry preserves ink and waits for Ride before launching', () => {
     expect(game.ride).toBeUndefined()
     game.step()
   }
-  expect(cues.filter((cue) => cue === 'portal')).toHaveLength(1)
+  expect(cues.filter((cue) => cue === 'portal.retry')).toHaveLength(1)
   expect(game.state).toBe('ready')
   expect(game.canDraw).toBe(true)
   for (let i = 0; i < 120; i++) game.step()

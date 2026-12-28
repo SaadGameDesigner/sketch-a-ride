@@ -1,0 +1,84 @@
+{
+  "id": "ride-057",
+  "number": 57,
+  "template": "T02",
+  "difficulty": 3,
+  "category": "flight",
+  "environment": "pine",
+  "origin": {
+    "kind": "generated",
+    "seed": 960903247,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 465,
+      "width": 204,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "b",
+      "x": 801,
+      "y": 411,
+      "width": 156,
+      "height": 23,
+      "angle": -0.08,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1142,
+      "y": 313,
+      "width": 138,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 471,
+        "y": 461
+      },
+      "control": {
+        "x": 558,
+        "y": 454
+      },
+      "end": {
+        "x": 674,
+        "y": 382
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {
+    "jumpTargets": [
+      "b"
+    ]
+  },
+  "spawn": {
+    "x": 138,
+    "y": 443
+  },
+  "start": {
+    "x": 51,
+    "y": 405,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1185,
+    "y": 253,
+    "rx": 26,
+    "ry": 60
+  }
+}

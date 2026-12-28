@@ -18,7 +18,7 @@ for (const file of readdirSync(root, { recursive: true })) {
   )
     throw Error('Unexpected build file ' + file)
   if (
-    /design-brief|design-revision|Sketch-a-Ride-3B-Revision|T09-composition|study-t\d\d|level-01-reference|approved-gameplay|__rideQA|data:image\/(png|webp|jpeg)/i.test(
+    /audioPreview|audio-lab|Audio Preview|phase-4-design|Sketch-a-Ride-Phase-4|coin-routes|design-brief|design-revision|Sketch-a-Ride-3B-Revision|T09-composition|study-t\d\d|level-01-reference|qa-local|verify-rides|campaign-verification|approved-gameplay|__rideQA|data:image\/(png|webp|jpeg)/i.test(
       readFileSync(path, 'utf8'),
     )
   )

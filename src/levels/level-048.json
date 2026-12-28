@@ -1,0 +1,114 @@
+{
+  "id": "ride-048",
+  "number": 48,
+  "template": "T09",
+  "difficulty": 3,
+  "category": "connection",
+  "environment": "pine",
+  "origin": {
+    "kind": "generated",
+    "seed": 2843406614,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 309,
+      "width": 204,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 347,
+      "y": 343,
+      "width": 110,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 890,
+      "y": 461,
+      "width": 110,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1142,
+      "y": 428,
+      "width": 138,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "b",
+      "start": {
+        "x": 550,
+        "y": 382
+      },
+      "control": {
+        "x": 624,
+        "y": 505
+      },
+      "end": {
+        "x": 719,
+        "y": 481
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {
+    "checkpoints": [
+      {
+        "id": "violet-a",
+        "base": "a",
+        "x": 402,
+        "y": 287,
+        "rx": 25,
+        "ry": 56
+      },
+      {
+        "id": "violet-c",
+        "base": "c",
+        "x": 945,
+        "y": 405,
+        "rx": 25,
+        "ry": 56
+      }
+    ],
+    "ordered": true
+  },
+  "dialogue": {
+    "intro": [
+      "Violet gates in number order!"
+    ]
+  },
+  "spawn": {
+    "x": 138,
+    "y": 287
+  },
+  "start": {
+    "x": 51,
+    "y": 249,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1185,
+    "y": 368,
+    "rx": 26,
+    "ry": 60
+  }
+}

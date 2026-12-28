@@ -1,3 +1,4 @@
+import challenges from './challenges.json'
 import { HEIGHT, WIDTH, tuning } from '../core/config'
 import type { Point } from '../core/math'
 import { topEdge, sampleBrick, type BrickMesh, type CurvedBrick } from './stone'
@@ -23,6 +24,7 @@ export interface LevelData {
   // Unmarked legacy layouts are protected too. Only generated slots may be regenerated.
   origin?: { kind: 'custom' } | { kind: 'generated'; seed: number; revision: number }
   template: Template
+  category?: string
   difficulty: 1 | 2 | 3 | 4 | 5
   environment: Environment
   platforms: Platform[]
@@ -32,12 +34,14 @@ export interface LevelData {
   goal?: Portal
   spawn?: Point
   dialogue?: Partial<Dialogue>
-  // Reserved metadata only. Objectives never gate drawing or the Ride action.
+  // Evaluate objectives during a ride. They never gate the Ride action.
   objectives?: {
     requiredBricks?: string[]
-    checkpoints?: (Portal & { id: string })[]
+    checkpoints?: (Portal & { id: string; base: string; connection?: 'entry' | 'exit' | 'both' | 'either' })[]
+    ordered?: boolean
     jumpTargets?: string[]
   }
+  coin?: Point
   inkLimit?: number
   rewards?: { coins?: number; inkRefill?: number; firstClear?: number }
 }
@@ -74,7 +78,10 @@ const record = (v: unknown) => v && typeof v === 'object' && !Array.isArray(v)
 
 // Validate only authored configuration, never the player's ink or its solvability.
 export function loadLevel(raw: unknown): Level {
-  const data = raw as LevelData
+  const original = raw as LevelData
+  // Stable-ID extras leave the authored geometry and late-game limits intact.
+  const extras: Record<string, {coin: Point; inkLimit?: number}> = challenges
+  const data = { ...extras[original?.id], ...original }
   function check(ok: unknown, message: string): asserts ok {
     if (!ok) throw new Error('Level ' + (data?.id ?? '?') + ' - ' + message)
   }
@@ -210,15 +217,17 @@ export function loadLevel(raw: unknown): Level {
 
   if (objectives !== undefined) {
     check(record(objectives), 'invalid objectives')
+    check(objectives.ordered === undefined || typeof objectives.ordered === 'boolean', 'invalid order')
     for (const refs of [objectives.requiredBricks, objectives.jumpTargets]) {
       if (refs === undefined) continue
       check(
         Array.isArray(refs) &&
+          new Set(refs).size === refs.length &&
           refs.every((id) => platforms.some((b) => b.id === id) || meshes.some((m) => m.id === id)),
         'unknown platform reference',
       )
     }
-    check(number > 10 || !objectives.requiredBricks?.length, 'required introductory bricks')
+    check(number > 10 || (!objectives.requiredBricks?.length && !objectives.jumpTargets?.length), 'required introductory bricks')
     check(
       objectives.checkpoints === undefined || Array.isArray(objectives.checkpoints),
       'invalid checkpoints',
@@ -226,8 +235,13 @@ export function loadLevel(raw: unknown): Level {
     for (const gate of objectives.checkpoints ?? []) {
       register(gate?.id)
       portal(gate, gate.id)
+      check(gate.connection===undefined || ['entry','exit','both','either'].includes(gate.connection),'invalid connection rule')
+      const pad = platforms.find((b) => b.id === gate.base)
+      check(pad && !pad.angle && gate.x >= pad.x && gate.x <= pad.x + pad.width &&
+        Math.abs(gate.y + gate.ry - pad.y) < 0.01, 'checkpoint must sit on its base')
     }
   }
+  check(data.coin === undefined || inside(data.coin), 'invalid coin position')
   check(data.inkLimit === undefined || (number > 10 && positive(data.inkLimit)), 'invalid ink limit')
   if (data.rewards !== undefined)
     check(

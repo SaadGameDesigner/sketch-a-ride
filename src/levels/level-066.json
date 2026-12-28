@@ -1,0 +1,86 @@
+{
+  "id": "ride-066",
+  "number": 66,
+  "template": "T04",
+  "difficulty": 3,
+  "category": "landing",
+  "environment": "desert",
+  "origin": {
+    "kind": "generated",
+    "seed": 3377561476,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 305,
+      "width": 210,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 368,
+      "y": 355,
+      "width": 107,
+      "height": 23,
+      "angle": -0.04,
+      "optional": true
+    },
+    {
+      "id": "b",
+      "x": 607,
+      "y": 425,
+      "width": 152,
+      "height": 23,
+      "angle": 0.13,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 912,
+      "y": 423,
+      "width": 126,
+      "height": 23,
+      "angle": 0.15,
+      "optional": false
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1142,
+      "y": 458,
+      "width": 138,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "requiredBricks": [
+      "c"
+    ],
+    "jumpTargets": [
+      "b"
+    ]
+  },
+  "spawn": {
+    "x": 144,
+    "y": 283
+  },
+  "start": {
+    "x": 51,
+    "y": 245,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1185,
+    "y": 398,
+    "rx": 26,
+    "ry": 60
+  }
+}

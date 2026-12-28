@@ -1,0 +1,103 @@
+{
+  "id": "ride-089",
+  "number": 89,
+  "template": "T09",
+  "difficulty": 4,
+  "category": "limited-ink",
+  "environment": "moonlit",
+  "origin": {
+    "kind": "generated",
+    "seed": 39153327,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 425,
+      "width": 218,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 369,
+      "y": 443,
+      "width": 110,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "b",
+      "x": 594,
+      "y": 338,
+      "width": 112,
+      "height": 23,
+      "angle": -0.14,
+      "optional": false
+    },
+    {
+      "id": "c",
+      "x": 848,
+      "y": 380,
+      "width": 110,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1142,
+      "y": 334,
+      "width": 138,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "requiredBricks": [
+      "b"
+    ],
+    "checkpoints": [
+      {
+        "id": "violet-a",
+        "base": "a",
+        "x": 424,
+        "y": 387,
+        "rx": 25,
+        "ry": 56
+      },
+      {
+        "id": "violet-c",
+        "base": "c",
+        "x": 903,
+        "y": 324,
+        "rx": 25,
+        "ry": 56
+      }
+    ],
+    "ordered": true
+  },
+  "inkLimit": 738,
+  "spawn": {
+    "x": 152,
+    "y": 403
+  },
+  "start": {
+    "x": 51,
+    "y": 365,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1185,
+    "y": 274,
+    "rx": 26,
+    "ry": 60
+  }
+}

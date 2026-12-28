@@ -1,0 +1,84 @@
+{
+  "id": "ride-064",
+  "number": 64,
+  "template": "T07",
+  "difficulty": 4,
+  "category": "landing",
+  "environment": "desert",
+  "origin": {
+    "kind": "generated",
+    "seed": 2395098214,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 206,
+      "width": 208,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "b",
+      "x": 808,
+      "y": 388,
+      "width": 213,
+      "height": 23,
+      "angle": 0.109,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1136,
+      "y": 349,
+      "width": 144,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 369,
+        "y": 305
+      },
+      "control": {
+        "x": 497,
+        "y": 418
+      },
+      "end": {
+        "x": 660,
+        "y": 362
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {
+    "jumpTargets": [
+      "b"
+    ]
+  },
+  "spawn": {
+    "x": 142,
+    "y": 184
+  },
+  "start": {
+    "x": 51,
+    "y": 146,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1179,
+    "y": 289,
+    "rx": 26,
+    "ry": 60
+  }
+}

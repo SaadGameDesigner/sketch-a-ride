@@ -1,0 +1,57 @@
+{
+  "id": "ride-006",
+  "number": 6,
+  "template": "T01",
+  "difficulty": 1,
+  "category": "fundamentals",
+  "environment": "alpine",
+  "origin": {
+    "kind": "generated",
+    "seed": 3058760192,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 315,
+      "width": 204,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1144,
+      "y": 347,
+      "width": 136,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {},
+  "dialogue": {
+    "intro": [
+      "How wild can we go?"
+    ]
+  },
+  "spawn": {
+    "x": 138,
+    "y": 293
+  },
+  "start": {
+    "x": 51,
+    "y": 255,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1187,
+    "y": 287,
+    "rx": 26,
+    "ry": 60
+  }
+}

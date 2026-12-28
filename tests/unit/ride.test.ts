@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { migrated as one } from '../../src/levels/catalog'
+import { migrated as one } from '../fixtures/legacy'
 import type { Level } from '../../src/levels/level'
 import { point as p, transform } from '../../src/core/math'
 import { Ride, inside } from '../../src/physics/ride'

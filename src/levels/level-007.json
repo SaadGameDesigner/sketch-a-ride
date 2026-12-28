@@ -1,0 +1,88 @@
+{
+  "id": "ride-007",
+  "number": 7,
+  "template": "T07",
+  "difficulty": 2,
+  "category": "fundamentals",
+  "environment": "alpine",
+  "origin": {
+    "kind": "generated",
+    "seed": 1352168433,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 293,
+      "width": 204,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1144,
+      "y": 295,
+      "width": 136,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 386,
+        "y": 358
+      },
+      "control": {
+        "x": 467,
+        "y": 455
+      },
+      "end": {
+        "x": 587,
+        "y": 455
+      },
+      "thickness": 22,
+      "optional": true
+    },
+    {
+      "id": "b",
+      "start": {
+        "x": 818,
+        "y": 456
+      },
+      "control": {
+        "x": 925,
+        "y": 451
+      },
+      "end": {
+        "x": 987,
+        "y": 360
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {},
+  "spawn": {
+    "x": 138,
+    "y": 271
+  },
+  "start": {
+    "x": 51,
+    "y": 233,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1187,
+    "y": 235,
+    "rx": 26,
+    "ry": 60
+  }
+}

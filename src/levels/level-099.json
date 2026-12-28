@@ -1,0 +1,106 @@
+{
+  "id": "ride-099",
+  "number": 99,
+  "template": "T04",
+  "difficulty": 5,
+  "category": "mastery",
+  "environment": "moonlit",
+  "origin": {
+    "kind": "generated",
+    "seed": 745025365,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 270,
+      "width": 218,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "a",
+      "x": 375,
+      "y": 338,
+      "width": 128,
+      "height": 23,
+      "angle": -0.12,
+      "optional": false
+    },
+    {
+      "id": "b",
+      "x": 620,
+      "y": 420,
+      "width": 165,
+      "height": 23,
+      "angle": 0.11,
+      "optional": true
+    },
+    {
+      "id": "c",
+      "x": 862,
+      "y": 433,
+      "width": 110,
+      "height": 23,
+      "angle": 0,
+      "optional": true
+    },
+    {
+      "id": "d",
+      "x": 855,
+      "y": 247,
+      "width": 147,
+      "height": 23,
+      "angle": -0.16,
+      "optional": true
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1140,
+      "y": 394,
+      "width": 140,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "objectives": {
+    "requiredBricks": [
+      "a"
+    ],
+    "checkpoints": [
+      {
+        "id": "violet-c",
+        "base": "c",
+        "x": 917,
+        "y": 377,
+        "rx": 25,
+        "ry": 56
+      }
+    ],
+    "jumpTargets": [
+      "b"
+    ]
+  },
+  "inkLimit": 514,
+  "spawn": {
+    "x": 152,
+    "y": 248
+  },
+  "start": {
+    "x": 51,
+    "y": 210,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1183,
+    "y": 334,
+    "rx": 26,
+    "ry": 60
+  }
+}

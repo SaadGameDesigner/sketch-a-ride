@@ -31,14 +31,14 @@
   ],
   "objectives": {
     "checkpoints": [
-      { "id": "center", "x": 640, "y": 416, "rx": 25, "ry": 56 }
+      { "id": "center", "base": "pad", "x": 640, "y": 416, "rx": 25, "ry": 56 }
     ]
   },
   "design": {
     "name": "Portal Puzzle",
     "difficultyRange": [3, 5],
     "plannedCount": 10,
-    "conceptOnly": true,
+    "conceptOnly": false,
     "challenge": "Use the upper stones or lower arcs to reach the central violet checkpoint and continue toward the gold exit.",
     "decision": "Where should the rider drop to the central gate, and which surface should carry the bike out?",
     "adjust": {
@@ -53,7 +53,7 @@
       "Change the depth of an arc"
     ],
     "compatible": [
-      "Physical checkpoint traversal required later",
+      "Physical checkpoint traversal",
       "Clearance",
       "Climbing"
     ],

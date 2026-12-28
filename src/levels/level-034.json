@@ -1,0 +1,84 @@
+{
+  "id": "ride-034",
+  "number": 34,
+  "template": "T02",
+  "difficulty": 3,
+  "category": "contact",
+  "environment": "rooftops",
+  "origin": {
+    "kind": "generated",
+    "seed": 4327844,
+    "revision": 2
+  },
+  "platforms": [
+    {
+      "id": "launch",
+      "ledge": "left",
+      "x": 0,
+      "y": 495,
+      "width": 212,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    },
+    {
+      "id": "b",
+      "x": 847,
+      "y": 314,
+      "width": 150,
+      "height": 23,
+      "angle": -0.19,
+      "optional": false
+    },
+    {
+      "id": "finish",
+      "ledge": "right",
+      "x": 1144,
+      "y": 287,
+      "width": 136,
+      "height": 24,
+      "angle": 0,
+      "optional": false
+    }
+  ],
+  "curves": [
+    {
+      "id": "a",
+      "start": {
+        "x": 433,
+        "y": 484
+      },
+      "control": {
+        "x": 558,
+        "y": 491
+      },
+      "end": {
+        "x": 632,
+        "y": 373
+      },
+      "thickness": 22,
+      "optional": true
+    }
+  ],
+  "objectives": {
+    "requiredBricks": [
+      "b"
+    ]
+  },
+  "spawn": {
+    "x": 146,
+    "y": 473
+  },
+  "start": {
+    "x": 51,
+    "y": 435,
+    "rx": 26,
+    "ry": 60
+  },
+  "goal": {
+    "x": 1187,
+    "y": 227,
+    "rx": 26,
+    "ry": 60
+  }
+}
