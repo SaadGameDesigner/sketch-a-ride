@@ -1,0 +1,22 @@
+SKETCH A RIDE    /    PRIVATE ARTWORK RECORDS    /    29 DEC 2026
+
+Keep this folder outside the game project, public repository and release ZIP.
+This is supporting material for the publisher. Only submit the production game ZIP.
+
+1. Read ARTWORK-RECORD.md for the source history and commercial-use basis.
+2. Give this extracted folder and CODEX-PROMPT.txt to the local Codex session.
+3. Keep the resulting archive hash and the five matching paths with your private QA records.
+
+Manual alternative for Windows with Python 3.8 or later
+Open a terminal in the extracted folder. Run just this command.
+
+py -3 verify_rc2.py "D:\Sketch A Ride\sketch-a-ride\release\Sketch-a-Ride-RC2.zip"
+
+If the Python launcher is absent, substitute python for py -3.
+The check reads the ZIP locally without extracting it, installing anything or sending any data.
+It compares file contents, so renamed assets can still match.
+Exit 0 means all five expected WebPs are present. Exit 1 indicates a difference.
+Exit 2 means the check could not finish. Extra WebPs are reported for separate review.
+
+If the ZIP changes before upload, verify the final copy. Use only the actual release archive.
+No hash check can establish rights or guarantee platform acceptance.

@@ -1,0 +1,134 @@
+{
+  "project": "Sketch a Ride",
+  "scope": "Phase 3B background source records. Verify a distinct production ZIP separately. This record makes no rights determination.",
+  "record_date": "2026-12-29",
+  "source_metadata": "Selected ChatGPT Library metadata. created_at records file storage time in UTC. It does not establish the generation time or identity of the contracting customer.",
+  "method": "Direct byte equality of the saved PNG with the workspace original, and of the reproducible WebP with the archived WebP. SHA-256 digests cover uncompressed file bytes.",
+  "reproduction": "ImageMagick 7.1.1-43 Q16, convert INPUT.png -quality 91 -define webp:method=6 webp:-. Different encoder versions may produce different bytes.",
+  "phase_3b_package": {
+    "name": "Sketch-a-Ride-3B-Revision.zip",
+    "library_file_id": "libfile_48c805abbcb881919272fb8d9e34a7ea",
+    "created_at": "2026-12-27T22:36:43.218771+00:00",
+    "model_generated": true,
+    "size_bytes": 3612804,
+    "sha256": "9574a2eebe344eb61d7068c7686210c2a6751ff5fa5ae437aa77934819ec549c"
+  },
+  "assets": [
+    {
+      "environment": "Alpine Mountains",
+      "png": {
+        "name": "Quiet Alpine Valley Watercolor.png",
+        "library_file_id": "libfile_c538634d333081919feeac13ab5676de",
+        "created_at": "2026-12-27T22:37:19.080168+00:00",
+        "model_generated": true,
+        "size_bytes": 2250996,
+        "sha256": "fec2efc1155ac894e24da82afe5f1a7ae162e38422397fcb3432bf59fc9bca45",
+        "workspace_original": "exec-aa0768cb-2260-4370-9f8b-1341f59b8759.png",
+        "dimensions_px": [
+          1672,
+          941
+        ]
+      },
+      "webp": {
+        "path": "environments/01-alpine.webp",
+        "size_bytes": 222148,
+        "sha256": "915b4e557ef8032c6cfcc641921d801fd2e013294379633437a3a4e40aa8b61e"
+      },
+      "reproduced_byte_for_byte": true
+    },
+    {
+      "environment": "European Rooftops",
+      "png": {
+        "name": "Hazy French Rooftops by the River.png",
+        "library_file_id": "libfile_eabde5ce27048191917b7db2211c6623",
+        "created_at": "2026-12-27T22:37:22.222281+00:00",
+        "model_generated": true,
+        "size_bytes": 2231184,
+        "sha256": "c285bdeda128aba647ea043beaac94322772fde1611d56ddba72b043fd9b5ed4",
+        "workspace_original": "exec-2f966b48-59b1-4246-83be-19ec6316d23f.png",
+        "dimensions_px": [
+          1671,
+          941
+        ]
+      },
+      "webp": {
+        "path": "environments/02-rooftops.webp",
+        "size_bytes": 224048,
+        "sha256": "0adf18b36ec0cb71b3e174e9922e155016303828fe63fcf8decce3bc686debe8"
+      },
+      "reproduced_byte_for_byte": true
+    },
+    {
+      "environment": "Pine Forest",
+      "png": {
+        "name": "Tranquil misty pine creek.png",
+        "library_file_id": "libfile_ddd9fd5f7d588191a05ed0e49ef85e51",
+        "created_at": "2026-12-27T22:37:25.266729+00:00",
+        "model_generated": true,
+        "size_bytes": 2200844,
+        "sha256": "9535a167012368a90c8ed040c54587cd60a7c8eeb079618a446c0ebdd0b50ae7",
+        "workspace_original": "exec-cf99f7a5-19af-45eb-8fa7-2f54af73c259.png",
+        "dimensions_px": [
+          1672,
+          941
+        ]
+      },
+      "webp": {
+        "path": "environments/03-pine-forest.webp",
+        "size_bytes": 209954,
+        "sha256": "494272c01130be70fcde601d6fad1edb300afa936a0c6e254d7838c38d0f39db"
+      },
+      "reproduced_byte_for_byte": true
+    },
+    {
+      "environment": "Desert Canyons",
+      "png": {
+        "name": "Golden Hour Colorado River Canyon.png",
+        "library_file_id": "libfile_87b00ce1191481919086151efbdb6166",
+        "created_at": "2026-12-27T22:37:31.456633+00:00",
+        "model_generated": true,
+        "size_bytes": 2097167,
+        "sha256": "ebd6c8ebe74490b71b3b974d6d1c2dc84d7fc0df11fe30738883fd0c6dd6f236",
+        "workspace_original": "exec-b02dd69e-3f34-49c9-83f2-58dbb1634686.png",
+        "dimensions_px": [
+          1672,
+          941
+        ]
+      },
+      "webp": {
+        "path": "environments/04-canyons.webp",
+        "size_bytes": 190942,
+        "sha256": "8e67096bacde9ad44d921e55db430b549dabc72e8db52d1aff9f617c3bf9ae0c"
+      },
+      "reproduced_byte_for_byte": true
+    },
+    {
+      "environment": "Moonlit Mountains",
+      "png": {
+        "name": "Moonlit mountains over a still lake.png",
+        "library_file_id": "libfile_647fff2962ec819197e2b27e9fc9af02",
+        "created_at": "2026-12-27T22:37:28.485432+00:00",
+        "model_generated": true,
+        "size_bytes": 2510744,
+        "sha256": "64eb7a87c617379a7b4dfa70d3605cd0e8dff3649a66de040252b01b08fcfc23",
+        "workspace_original": "exec-e75bb834-6979-4df0-af42-85677a70a3bf.png",
+        "dimensions_px": [
+          1672,
+          941
+        ]
+      },
+      "webp": {
+        "path": "environments/05-moonlit.webp",
+        "size_bytes": 283198,
+        "sha256": "3ed6d55d0aa08a7ea9dbe3e71b0e7153b0a9abeee1dd09866e5486ce15290c14"
+      },
+      "reproduced_byte_for_byte": true
+    }
+  ],
+  "publisher_statement": {
+    "recorded_on": "2026-12-29",
+    "basis": "Developer responses in the release review conversation. These are self-reported facts.",
+    "account": "My personal ChatGPT account",
+    "inputs": "Text only or my own drawings"
+  }
+}

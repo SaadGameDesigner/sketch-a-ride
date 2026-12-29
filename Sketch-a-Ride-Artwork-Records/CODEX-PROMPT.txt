@@ -1,0 +1,14 @@
+Sketch a Ride | Close the RC2 background documentation finding
+
+Use this private folder outside the repository. Read ARTWORK-RECORD.md and manifest.json first.
+The developer confirmed that the five images were made using a personal ChatGPT account, with text only or their own drawings. File identities and the applicable terms are documented here.
+
+1. Locate the actual production ZIP under D:\Sketch A Ride\sketch-a-ride\release. From this extracted folder run
+   py -3 verify_rc2.py "D:\Sketch A Ride\sketch-a-ride\release\Sketch-a-Ride-RC2.zip"
+   Use python instead of py -3 if needed. If Python is unavailable, use PowerShell's System.IO.Compression.ZipFile and SHA256 on the uncompressed entries, comparing each with the webp.sha256 in manifest.json. No installations.
+2. Write a short dated addendum beside the existing private RC2-Checks.md. Preserve the original audit. Record the ZIP name, archive hash, actual matches and any unexpected WebPs. Reference the artwork record and its sources.
+3. If the five release backgrounds match, record “Five environment backgrounds documented. Developer confirmed personal ChatGPT use and own inputs. Exact release matches 5/5.” If any differ, state which files and trace only the differing assets. A re-encoded file may need a new record. Never replace working artwork just to get a matching hash. Report any additional WebPs separately.
+4. Review the installed Vite version and its license against what actually ships. If a notice is required for distributed Vite code, flag the relevant notice for the packaging pass. Keep the four existing notices. Do not rebuild, modify the ZIP or claim Vite is shipped solely because it is a build dependency.
+5. Report the artwork finding and any unresolved items. Leave actual phone testing, independent start-to-finish playtesting, platform preview and final rights attestation to their respective reviewers unless documented. Never claim legal approval or CrazyGames approval.
+
+Avoid campaign tests, browser reruns, gameplay edits and dependency changes. No commits, uploads or submission. Keep all originals, private IDs, checks and scripts out of the game and public repository.

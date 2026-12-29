@@ -1,21 +1,101 @@
 # Sketch a Ride | CrazyGames Basic Launch RC2
 
-Designed by Saad Ahmed. Development root `D:\Sketch A Ride\sketch-a-ride`. Run `npm run dev` and open http://127.0.0.1:5173/. The campaign starts at 001 and resumes the latest consecutive unlock. Use `/?preview=45`, `/?preview=100` or `/?preview=T09` in development for an isolated session with free selection. Production ignores preview parameters.
+## Start Here — 29 December 2026
 
-## Local release | RC2
+**Owner and game designer** Saad Ahmed · [SaadGameDesigner/sketch-a-ride](https://github.com/SaadGameDesigner/sketch-a-ride) · [main](https://github.com/SaadGameDesigner/sketch-a-ride/tree/main)
 
-The new Basic Launch request supersedes the RC1 SDK freeze. Use `release/Sketch-a-Ride-RC2.zip`. The original RC1 archive, source backup and prior QA are preserved. Nothing was uploaded. [Play the extracted game](http://localhost:63178/sketch-a-ride/) while the local server runs. See `D:\Sketch A Ride\output\RC2-20261229-014553\RC2-Checks.md` for SDK results, phone instructions and remaining checks.
+**Release state.** RC2 is the frozen Basic Launch candidate. The game files were uploaded to a draft. No submission for official review, approval or live release has been confirmed. Keep the current game and release files intact until Saad asks for a change. This section supersedes time-sensitive statements in the historical phase notes below.
+
+**File check on 29 December.** The existing source commit `54c6da53c2ad6c58ad4eccdbf49d551398889a1d` already contains the game, assets, authoring tools, tests and both historical release ZIPs. The saved data contains 100 unique campaign levels, ten templates, one optional coin per level, 45 limited-ink levels and five environment sets. The recovery work involved inventory and file comparisons only. No rebuild or gameplay verification was repeated.
+
+**Find the saved revision.** In GitHub Desktop select `sketch-a-ride`, check Current branch is `main`, choose History and find **Update Sketch a Ride RC2 project handover** dated 29 December 2026, directly above **Ready For Basic Lunch On Crazy Games**. Select it and check the changed file is `PROJECT_HANDOVER.md`. Right-click the row and choose Copy SHA or View on GitHub. Compare the full SHA with the separately recorded recovery receipt. A newer tip may exist later. Do not reset another checkout or assume an empty Changes tab proves a push.
+
+### Resume with ordinary tools
+
+1. **Existing checkout.** Use Repository → Show in Explorer in GitHub Desktop. Inspect Changes and History before fetching or editing. From the folder containing `package.json`, use `git status -sb`, `git remote -v` and `git log -1 --oneline` to check your copy. Keep pending work. With the existing matching dependencies, run `npm run dev` directly.
+2. **Fresh GitHub copy.** In Desktop choose File → Clone repository → URL, paste `https://github.com/SaadGameDesigner/sketch-a-ride.git`, choose a new empty folder and clone. Confirm `main` and compare History as above. If the branch advanced and you need exactly RC2, use the saved offline copy or create a separate local branch from the recorded commit in History. Never replace current work.
+3. **Offline source restore.** Copy the entire verified `Source-final` directory, including dotfiles, into a new writable folder. `Source-before` preserves the earlier handover. Neither snapshot needs Git to run. For version history, an alternative is `git clone -b main "<path-to-bundle>" "<new-empty-directory>"` using the local recovery bundle. That clone points to the bundle initially. Check its remote before any future synchronization. Keep private materials and submission media separate.
+4. **Minimum files.** Keep `package.json`, `package-lock.json`, `index.html`, `src/` in full, `public/`, `tsconfig.json`, `vite.config.ts` and `scripts/check-dist.mjs`. Keep the rest of `scripts/`, `tests/`, `playwright.config.ts`, README, this guide and configuration files for maintenance. A complete copy needs no chat history, Codex subscription, account access or online level service. Browser player data is separate and is never part of the backup.
+
+The observed Windows toolchain was **Node.js 26.15.0 and npm 11.21.3**. Use a modern browser. These are the commands from the manifests, for future use. Run each server in its own terminal and stop it with Ctrl+C.
+
+| Purpose | Command | Notes |
+| --- | --- | --- |
+| Install into a fresh copy | `npm ci` | Use the version 3 lockfile. Usually requires internet to reach npm. This recreates `node_modules`. Do not run it over the only offline dependency copy. |
+| Develop | `npm run dev` | Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/) or the port Vite prints. |
+| Make a future production build | `npm run build` | Runs TypeScript without emitting files, Vite and `scripts/check-dist.mjs`. Replaces `dist/`. Never point it at the preserved submission. |
+| Serve a build | `npm run preview -- --host 127.0.0.1` | Use the printed URL, usually [http://127.0.0.1:4173/](http://127.0.0.1:4173/). Requires a populated `dist/`. |
+
+For fully offline play without an installed dependency tree, serve the existing extracted package below. The external SDK needs connectivity for platform functions. Avoid opening `index.html` with `file://`.
+
+### Where to make future changes
+
+| Area | Start with |
+| --- | --- |
+| Boot, input and layout | `index.html` loads `src/boot.ts`. `src/main.ts` binds drawing, controls, the fixed-step loop, overlays and SDK state. `src/style.css` and `src/platform/mobile.css` handle the responsive HUD, safe areas and touch. |
+| Level data and progress | `src/levels/catalog.ts`, `level.ts`, `stone.ts`, `manager.ts`, `preview.ts` and `challenges.json`. Catalog order stops at the first gap. |
+| Roads and simulation | `src/drawing/roads.ts` and `trace.ts`, `src/core/game.ts`, `config.ts` and `time.ts`, then `src/physics/ride.ts`, `units.ts`, `objectives.ts`, `pickup.ts` and `tumble.ts`. Keep the road shown and the colliders identical. |
+| Art and animation | `src/art/scene.ts`, `landscape.ts`, `environments/`, `cyclist.ts`, `portals.ts`, `coin.ts`, `comic.ts`, `gold.ts` and `celebration.ts`. `src/character/pose.ts` controls limbs and scarf. `reactions.ts` handles expressions, gestures and comic crashes. |
+| Sound | `src/audio/sound.ts` drives cues. `engine.ts`, `effects.ts`, `voice.ts` and `theme.ts` synthesize the approved mix. The older WAV is unused in RC2. |
+| Screens and economy | `src/menu.ts`, `guide.ts`, `finish.ts` and `shop.ts` with matching CSS files. `src/core/economy.json` defines prices. `economy.ts` validates, migrates and saves progress and purchases. |
+| Platform | `vite.config.ts` uses `base: './'` and injects the hosted CrazyGames HTML5 SDK v3 only for a production build. `src/platform/crazygames.ts` initializes once, coalesces start and stop events, and applies platform mute without rewriting local preferences. |
+| Maintenance | `tests/unit/`, `tests/browser/`, `tests/fixtures/` and `PHASE_1_QA.md` are historical or targeted checks. `npm run test:browser` triggers a build. Do not use it for routine recovery. |
+
+**Design contract.** Keep the cream sketchbook, ink outlines, watercolor scenery, compact taped-paper panels, stickman in a navy helmet with a bright red scarf and red BMX. Fit the 1280 × 720 world proportionally, independent of HUD margins. The approved floating ledges leave roughly 73% across for drawing. Preserve open space beneath them, the working Planck settings and the 120 Hz step.
+
+- Drag by mouse or touch to sketch one or more roads and connect their ends to pins. Undo, erase a selected section or Clear to revise. Always allow Ride, including empty roads, disconnected strokes, bad slopes and exhausted ink. Never auto-complete a route.
+- Blue is spawn. Violet gates require the living rider, actual ridden road connection and pad support. They never teleport. Gold requires a living finish with all configured block, checkpoint and jump objectives satisfied. Keep physical stunts optional. A crash gives a comic ragdoll and a short reaction. Retry retains the drawing, takes about 0.30 seconds and waits for Ride. Edit also retains it.
+- Change one numbered JSON at a time. Preserve stable IDs, objectives and the `origin.kind` protection for custom layouts. `level.ts` merges challenge defaults by ID before the level's own fields, then derives floating anchors. Check the pin and curve conventions and full authoring notes below. Never regenerate all levels to repair one. Review the changed layout and verify both ordinary and coin routes within base ink before calling a revision ready.
+- In development append `?preview=45`, `?preview=T09`, `?preview=tutorial`, `?preview=ending` or `?audioPreview=1` to the local root. Numeric and template previews isolate progression and skip payouts. The tutorial and ending use in-memory profiles. Audio Preview skips campaign setup. Use a separate browser profile for normal progression tests. The production game ignores preview switches.
+- Normal saves use browser-local `sketch-a-ride:progress` version 2. Progress resumes at the first uncleared level of the contiguous prefix, capped at 100. Version 1 receives historical first-clear credit once. Drawings are temporary. Guide, mute, music and mix preferences are separate. Changing host, port, device or browser profile may show a different save. Blocked storage can leave a session unsaved and prevents purchases.
+- Start at zero coins. One valid finish can bank 20 for a first clear, 10 for the pencil coin and 5 for a qualifying safe frontflip or backflip. Each pays once per stable ID, at most 35 total. Replays can collect missed bonuses. Scarf, helmet and frame alternatives cost 150, 200 and 250 coins each. Owned colors equip free. Ink boosts cost 60 for +25%, 100 for +50% or 40 to upgrade. They survive editing, retry and reload until the next win on that level. No real-money purchases or external ads.
+
+### Release and phone recovery
+
+The tracked `release/Sketch-a-Ride-RC2.zip` is the original game archive. Its SHA-256 is `903f38c0e31cf5aae76e31b3265ca25471c7271d5867f644a3a582c97daba89f`. The final separately stored game ZIP includes the Vite notice. Its bytes match the former `Sketch-a-Ride-RC2-Notice.zip` digest `f55d183aca93371ed2acd93141750c8d5594ccaf7c6a5f54a28f7c6303d7fdf6`. Keep these six files apart from new builds.
+
+| Submission file | Purpose |
+| --- | --- |
+| `Sketch-a-Ride.zip` | Game only. The saved draft accepted the extracted files with `index.html`, `assets/`, `fonts/` and notices at their relative locations. |
+| `Sketch-a-Ride-Landscape-1920x1080.png` | Landscape cover |
+| `Sketch-a-Ride-Portrait-800x1200.png` | Portrait cover |
+| `Sketch-a-Ride-Square-800x800.png` | Square cover |
+| `Sketch-a-Ride-Landscape.mp4` | Silent landscape preview |
+| `Sketch-a-Ride-Portrait.mp4` | Silent portrait preview |
+
+To play without rebuilding, extract the game ZIP into a new folder. From the directory containing its `index.html`, use Python 3 with `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/`. For a phone on the same trusted Wi-Fi, stop the first server, find the PC's Wi-Fi IPv4 address with `ipconfig` and replace `127.0.0.1` in both command and URL with that address. Use the phone browser in landscape. Serve only the extracted game, never the project or backup. Restrict access to the trusted local network and stop the server with Ctrl+C when done. This local check cannot establish portal SDK behavior.
+
+Planck 1.5.1 uses MIT. Fontsource Barlow Condensed, Caveat and Nunito 6.0.1 use OFL 1.1. Keep `public/planck-MIT.txt` and all three `public/fonts/*-OFL.txt` files. The final package adds `Vite-MIT.txt` for Vite 8.4.6 helper code as a packaging precaution after the build check. A future build requires a fresh notice review. TypeScript, Vite, Vitest, Playwright, Prettier and Node types are development tools. Do not infer permission to redistribute standalone artwork or reference material from game-use permission. Keep original art records, QA evidence and marketing material out of new source commits and the game ZIP.
+
+### Last reported portal state and next steps
+
+**29 December 2026.** Basic Launch draft saved, HTML5, desktop and mobile, landscape, LocalStorage selected, multiplayer off, SDK v3 audio muting enabled. Saad reported physical phone testing and observed `gameplayStart` and `gameplayStop` in the platform preview. Exact device and browser coverage has not been established. Ads remain disabled. Cloud progress is deferred. The portal notice named **10 January 2027** for reopening. Details was inaccessible. Recheck the actual portal status before proceeding.
+
+1. Confirm independent start-to-finish playtesting. Prior automated campaign results and Saad's own testing do not establish independent review. A real successful flip payout and comprehensive Android/iOS coverage remain unconfirmed.
+2. Open the **existing** Sketch a Ride draft in My Games when available. Keep the uploaded build. Confirm the saved settings and check the current platform requirements.
+3. Complete English description, how to play, mouse and touch controls, available Puzzle/Casual categories and relevant available tags. Disclose AI assistance accurately where asked. The listing copy and five media uploads were still pending at the last check.
+4. Upload the three approved covers and two silent previews to their matching fields. Check validation, save and review the draft.
+5. Saad alone confirms ownership and rights, performs final review and decides when to submit. Never infer release from a working preview.
+
+Official references include [CrazyGames launch requirements](https://docs.crazygames.com/requirements/intro/), [covers and videos](https://docs.crazygames.com/requirements/game-covers/), [technical requirements](https://docs.crazygames.com/requirements/technical/), [SDK](https://docs.crazygames.com/sdk/intro/) and [GitHub Desktop history and commits](https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop).
+
+## Historical implementation notes
+
+The observations below describe earlier passes at their own dates. Later decisions above take precedence. Local review material is optional and is absent from a fresh clone.
+
+### Local release | RC2
+
+The Basic Launch request superseded the RC1 SDK freeze. Preserve both historical archives and use a different name for future candidates.
 
 - Vite injects the hosted v3 script once for production builds. Use `vite build --mode portfolio` for a separate SDK-free site. Development previews are isolated. The supplied adapter coalesces rapid transitions to respect v3's separate one-second start and stop limits. Play begins when drawing becomes available. Blocking panels, failure, victory and returning home pause reporting. The mixer respects platform mute without writing player preferences. No ads or cloud-save changes.
-- The canvas, HUD and captured input share CSS-pixel safe bounds. The 1280 × 720 simulation, campaign, art and economy are unchanged. Local Chrome verified touch drawing and a win, incomplete road, Retry, Undo, level scrolling, responsive controls, platform mute and blocked-SDK desktop play. A targeted timing correction and SDK-only recheck followed the main check. Real Android, iPhone, interruptions and platform preview are pending. Keep all QA outside the game ZIP.
+- The canvas, HUD and captured input share CSS-pixel safe bounds. The 1280 × 720 simulation, campaign, art and economy are unchanged. Local Chrome verified touch drawing and a win, incomplete road, Retry, Undo, level scrolling, responsive controls, platform mute and blocked-SDK desktop play. A targeted timing correction and SDK-only recheck followed the main check. At this pass physical devices, interruptions and platform preview were pending. See Start Here for later reports. Keep all QA outside the game ZIP.
 
 ## Final local release | RC1
 
-Saad Ahmed approved all Phase 5C designs. Gameplay, levels, art, economy and audio are frozen. No blocking defect was reproduced. No game code changed during this pass. Nothing was submitted or published.
+Saad Ahmed approved all Phase 5C designs. Gameplay, levels, art, economy and audio are frozen. No blocking defect was reproduced. No game code changed during this pass. At that point nothing had been submitted or published.
 
-- Private pre-release backup outside Git at `D:\Sketch A Ride\private-backups\Sketch-a-Ride-source-20261229-012723.zip`. All 436 entries were checked against the working tree. Keep private routes, sources, design references and store notes separate from the upload.
+- The earlier private RC1 source backup was checked separately. Keep QA and store materials outside the upload.
 - Game only at `release/Sketch-a-Ride-RC1.zip`. SHA-256 `16B7277359F00B208F0B52C51B7C7FAC9F07ABC90C3B872E94A0062C9CE1DC27`. One production build passed. The root index, five environments, three fonts and four license notices are included. All 16 extracted files matched dist. Size is 1,351,074 bytes compressed and 1,691,452 bytes unpacked.
-- [Play the extracted RC1](http://127.0.0.1:63926/sketch-a-ride/) from `D:\Sketch A Ride\output\RC1-20261229-012831\sketch-a-ride`. The loopback server is local to this session. Future builds should use a new RC number.
 - Campaign data check passed for 100 ordered, unique levels and references. One isolated Chromium tab checked the fresh lesson, controls and drawing at 800 × 450, real first clear without the coin, +20 only, hidden collectible and reminder, Next during count-up, contextual tip and reload. A disposable 99-clear profile won 100 by drawing the existing route on the first attempt. See Results showed 100/100 clears, 74/100 collectibles and 20 flip levels. One payout, no 101, and Main Menu worked. The 20 → 21 ride and environment change passed. No console or asset failures.
 - No full campaign replay, physical mobile testing or CrazyGames review. Store covers and videos are separate submission materials.
 
@@ -35,7 +115,7 @@ Saad Ahmed approved Phase 5B and the three implemented Phase 5C screens. The PNG
 - Run [Level 1 in isolation](http://127.0.0.1:5173/?preview=1). Drag uphill and hold to see the eyes track the pencil. Draw and Clear twice to prompt a helmet scratch. Ride empty to fall. Draw a level bridge and add a short stroke about 93 logical pixels above it for a helmet bonk. For a front-wheel stop, add a vertical stroke intersecting the road instead. Three failures prompt a thumbs-up on return to drawing.
 - `src/character/reactions.ts` tracks one attempt’s gaze, expression, gestures, impact choice and loose wheel. Dialogue history belongs to the current level. The result note carries the crash line, so reading it never delays Retry. `src/art/comic.ts` checks bubble space and draws the ink effects. Reduced motion suppresses shake, loose-part animation and extra movement.
 - The game dispatches one matching cue per crash using the approved audio. The sheepish face follows the delayed bell, and the cosmetic wheel bounces follow the five disaster taps. Only severe confirmed wheel or landing impacts can randomly shed a wheel. The rotating bike and ragdoll remain physical. Live posture, colliders, contact logic, flip validation, campaign, rewards and saves are unchanged. The crash window remains 1 second and Fast Retry remains 0.30 seconds to editing.
-- One isolated Chromium tab on Level 1 checked stroke tracking and return to neutral, normal win, empty-road loss, Fast Retry, [helmet impact with two stars](qa-local/phase-5b/bonk.png), preserved strokes, Undo, rider counts, reset and single audio dispatches. No browser errors. See [observations](qa-local/phase-5b/result.json). The [fall frame](qa-local/phase-5b/fall.png) predates a correction to the inverted downward glance and pedal motion. That correction passed compilation but was not viewed again. TypeScript caught a stale expression type before bundling. After correction the production build and private-content check passed.
+- One isolated Chromium tab on Level 1 checked stroke tracking and return to neutral, normal win, empty-road loss, Fast Retry, helmet impact with two stars, preserved strokes, Undo, rider counts, reset and single audio dispatches. No browser errors. The fall frame predates a correction to the inverted downward glance and pedal motion. That correction passed compilation but was not viewed again. TypeScript caught a stale expression type before bundling. After correction the production build and private-content check passed.
 - Still review the revised drop, faceplant, steep rollback, failed flip, severe wheel bounce, clean landing and stunt accents, repeated gestures, reduced motion, touch and subjective sound timing. No rare-event search or campaign rerun. Saad approved this phase.
 
 ## Phase 5A | Procedural audio approved
@@ -45,14 +125,14 @@ Saad Ahmed approved all six Audio Preview groups (Voice, Crashes, Bicycle, Drawi
 - [Game](http://127.0.0.1:5173/) and [Audio Preview](http://127.0.0.1:5173/?audioPreview=1). The development branch in `src/boot.ts` opens the panel before campaign initialization. Preview adjustments are temporary. Variation selection, sustained loop controls, direct music switching and the timed Ride → Faceplant → Retry demo are preview-only. They use the game synthesizers. Stop All or Escape cancels the demo and its tails.
 - One gesture-unlocked AudioContext. Defaults in `src/audio/engine.ts` are Music 30%, Effects 75%, Voice 60%. `src/audio/sound.ts` controls movement, cooldowns, visibility and transient reset. The speaker mutes all audio. Save keys are `sketch-a-ride:mute`, `sketch-a-ride:music` and `sketch-a-ride:mix`. The platform override never changes player preferences.
 - Tune named drawing, riding, landing, crash, portal, economy and UI cues in `src/audio/effects.ts`, textures in `engine.ts`, and ten three-variation gestures in `voice.ts`. `theme.ts` holds the original 32-bar, 105 BPM score and synchronized layer gains. Gold is the single celebration. The later payout requires a new saved reward. No audio files are required at runtime.
-- One production build passed with preview exclusion. One isolated Chromium tab checked first interaction, Level 1 drawing and win, empty-road fall, Retry, reload mute, Woohoo variation 3, loop speed, music changes, timed demo, Stop All and unchanged preview storage. See `qa-local/phase-5a/result.json`. Saad completed the listening review and approved Phase 5A.
+- One production build passed with preview exclusion. One isolated Chromium tab checked first interaction, Level 1 drawing and win, empty-road fall, Retry, reload mute, Woohoo variation 3, loop speed, music changes, timed demo, Stop All and unchanged preview storage. Saad completed the listening review and approved Phase 5A.
 
 ## Phase 4.1 | UI and shop
 
 - The HUD and home controls use viewport margins outside the centered 1280 × 720 canvas. Scene scale, pointer conversion, game geometry, physics, rewards, prices and save format remain unchanged. The home rider uses the saved outfit. Menu motion and shop transitions respect reduced motion.
 - Rider Colors keeps the preview on the left and controls on the right. Opening from home fades out the cover art and controls. Opening from gameplay pauses and keeps the drawing visible. Back and Escape discard previews. Spending equips and saves immediately, then keeps the panel open with the updated balance and ownership. Previously owned items are free to equip.
 - The Extra Ink panel explains duration and shows projected balances or the shortfall. The wallet and ink controls handle quick touch taps after drawing using the Ride tap handler. No automatic purchases or prompts.
-- Compared the three images under `Sketch-a-Ride-Phase-4 (1)/references/` with the existing menu and Phase 4 captures. The original `design-brief/` was unavailable. Review the [five new captures](qa-local/phase-4-1/contact-sheet.png) and originals in `qa-local/phase-4-1/`.
+- Compared the three images under `Sketch-a-Ride-Phase-4 (1)/references/` with the existing menu and Phase 4 captures. The original `design-brief/` was unavailable. The five review images were retained locally.
 - One isolated Chromium session covered 1280 × 720, 1165 × 912 and emulated 740 × 360 touch. Checked preview cancellation, Teal purchase (340 to 190), free re-equipping, reload, insufficient funds, +25% ink and upgrade to +50%, drawing preservation and input mapping. The first rapid ink tap was dropped and passed the focused recheck after correction. The expanded touch margin was not separately tested. The TypeScript, production and private-content checks passed. A single Level 006 flip attempt crashed. The +5 successful flip payout and physical devices remain unverified.
 
 ## Main menu and settings
@@ -70,7 +150,7 @@ Saad Ahmed approved all six Audio Preview groups (Voice, Crashes, Bicycle, Drawi
 - `src/levels/challenges.json` attaches one optional coin to every stable campaign ID and adds 26 base ink allowances without rewriting any layout. Counts across 001–010, 011–020, 021–040, 041–060, 061–080 and 081–100 are 0, 2, 6, 8, 10 and 19. The 19 audited late budgets are unchanged. Level 092 stays unlimited. Both routes on every level fit the original or newly assigned base allowance.
 - A 20% warning and empty-meter pulse leave Ride available. A level-specific boost costs 60 for +25%, 100 for +50%, or 40 to upgrade. Apply the tier to base capacity and subtract the existing drawing. Boosts survive crashes, Retry, editing, Clear, Undo, level changes and reload. A valid win on that level expires the boost. Its immediate boosted Replay is view-only. Editing restores base capacity and trims any excess, including undo history. Confirmed purchases require successful storage writes.
 - `scripts/coin-routes.mjs` uses the real drawing path, mounted sensors, collision simulation and objectives. Private proofs in `qa-local/phase-4/proofs/` cache input, earned or missed status, ink, ticks and a digest. For an altered level, use e.g. `node scripts/coin-routes.mjs 97` to recompute only its challenge, then review the position. Avoid reauthoring protected custom levels. Never ship proof inputs. The earlier 3C.2 audit remains historical.
-- Verified 100 normal wins and 100 coin wins by simulation. Only 097 needed a second placement pass. Seven economy tests passed. The production build passed TypeScript, bundling and private-content checks. One isolated Chromium session covered pickup followed by a loss, Retry victory, migration, spending, insufficient funds, equipment, persistence and compact 740 × 360 touch play. No full browser campaign repeat. Physical devices, human pickup difficulty and a real flip payout remain unverified. No ads, paid currency or platform SDK.
+- Verified 100 normal wins and 100 coin wins by simulation. Only 097 needed a second placement pass. Seven economy tests passed. The production build passed TypeScript, bundling and private-content checks. One isolated Chromium session covered pickup followed by a loss, Retry victory, migration, spending, insufficient funds, equipment, persistence and compact 740 × 360 touch play. No full browser campaign repeat. Physical devices, human pickup difficulty and a real flip payout remain unverified. There were no ads, paid currency or platform SDK at Phase 4. RC2 added the SDK.
 
 ## Phase 3C.2 | Targeted corrections
 
@@ -80,7 +160,7 @@ Saad Ahmed approved all six Audio Preview groups (Voice, Crashes, Bicycle, Drawi
 - Raised 030's canopy for two paths, softened 035's first curve, opened 056 for a drawn launch, stepped 058 down into a bowl and combined a required shelf with a jump on 059. Only these five layouts and 065 changed. No campaign regeneration, tuning changes or save migration. The offline design rows match. All six freehand samples on 095 retained at least 56 ink. One resulted in a helmet impact. Keep 095 and 100 budgets unchanged.
 - Touch Ride handles a completed single-finger tap when Chromium suppresses the follow-up click. Emulated previews won 031, 041, 051 and 081. Physical devices remain untested. The isolated runner leaves real player saves alone.
 - **READY for Phase 4 review.** All 12 focused objective tests, ten template studies, 100 fresh simulator rides and one production build with the private-content check passed. The single clean production Chromium run improved from 64 to 100 wins using pointer input, Ride and all 99 Next transitions. No retries, console errors or blocked levels. Verified level locks, reload at 051, 064 → 065 → 066, all environment boundaries, 100 saved completions and no Next at 100. Phase 4 was authorized after this verification.
-- See [per-level results](qa-local/phase-3c2-results.csv), [production run](qa-local/phase-3c2/browser.json) and [focused checks](qa-local/phase-3c2/focused.json). The original 3C.1 baseline remains in `qa-local/phase-3c-audit.*` and `qa-local/audit-3c1/`. Keep local test inputs, diagnostic traces and browser evidence under `qa-local/`.
+- Keep local test inputs and browser evidence outside version control.
 
 ## Phase 3C campaign
 
@@ -90,7 +170,7 @@ Saad Ahmed approved all six Audio Preview groups (Voice, Crashes, Bicycle, Drawi
 - Blue entry, Fast Retry and Replay keep the Phase 2 behavior. Violet pads require the ridden pin connection, pad contact and living hip crossing described above. Each activation gives a pulse, check and sound. Each new Ride owns fresh objective state. Numbered gates enforce sequence. Sensors never teleport or change velocities.
 - Gold checks a swept hip segment after crash detection. A missed objective ends with an Almost note and Edit or Retry, preserving ink. Only victory advances the save. Ride always remains available from drawing mode.
 - `src/physics/objectives.ts` evaluates `objectives.requiredBricks` (gold dots, upper tire contact only), `checkpoints` (unique ID, ellipse and horizontal platform ID in `base`), optional `ordered`, and `jumpTargets` (marked landing IDs). Jumps require at least 0.10 seconds airborne, 38 px of forward travel from before the target, top contact and 0.05 seconds of balanced recovery. No flips are mandatory.
-- 30 free routes, 35 levels with required tire contacts, 33 with checkpoints (11 multiple, 10 ordered), 31 with jumps and 19 with limited ink. Categories overlap. `inkLimit` counts processed stroke length in world pixels. New ink clips at the remaining allowance. Erase, Clear and Undo restore the correct balance.
+- 30 free routes, 35 levels with required tire contacts, 33 with checkpoints (11 multiple, 10 ordered), 31 with jumps and 19 with limited ink at Phase 3C. Phase 4 expanded this to 45. Categories overlap. `inkLimit` counts processed stroke length in world pixels. New ink clips at the remaining allowance. Erase, Clear and Undo restore the correct balance.
 - Focused objective tests passed. Chrome completed 001 and 100, confirmed preview isolation, 99 initial locks, Next, drawing reset and resume. The production build and private-content check passed. Review captures are in `qa-local/phase-3c/Campaign.jpg` and `Campaign-small.jpg`. Solvability is established for one route each. Human difficulty, mobile ergonomics and alternate solutions still merit playtesting.
 
 ## Phase 3B Revision 2 — visually approved
@@ -125,7 +205,7 @@ The development-only overrides in `src/levels/templates/environments.json` pair 
 2. Run `npm run campaign:generate -- 45` to rebuild a specific generated slot. Without numbers, generation only fills missing slots. Existing unmarked or custom files are protected by `canRegenerate`. For an explicit designer replacement keep the same ID and number, set `origin` to `{ "kind": "custom" }` and supply its new private input. Do not edit protected files through generation.
 3. `npm run campaign:verify` checks the saved campaign. `scripts/verify-rides.mjs` replays raw point strokes through Game, Notebook and the actual Planck world. A changed level, route, simulator, objective implementation, drawing pipeline or dependency lock invalidates the matching cached result. Cache files in `qa-local/campaign/<id>.json` hold the private `input` array of strokes, each an array of x/y points. Supply that input for custom designs. Keep authoring scripts, private strokes and caches out of the production build.
 4. `scripts/generate.mjs` requires all template wins, unique identities, fresh physical verification or matching cache entries and checks for duplicate geometry and repeated ride profiles. It writes configurations only after the whole set passes. `scripts/campaign-verification.json` records the last successful verification per level. Never count an edited layout until its new route passes.
-5. With Vite running, `npm run campaign:review` assembles the 20 representative frames. Existing PNGs are reused. Pass zero-padded numbers to refresh only changed captures. The review tool uses one local Chrome session. Keep feedback in chat.
+5. The verify and generate tasks can rewrite verification metadata. Use them only for deliberate campaign work. With Vite running, `npm run campaign:review` assembles the 20 representative frames. Existing PNGs are reused. Pass zero-padded numbers to refresh only changed captures. The review tool uses one local Chrome session. Do not commit review captures.
 
 Preserve pacing across successive groups of ten. Introduce drawing, elevation, clearance, contact, gates, jumps, landing precision, combinations, ink and mastery in that order. Leave creative shortcuts possible. Coins, ads, SDK, purchases and cosmetics are outside Phase 3C.
 
@@ -147,9 +227,9 @@ Preserve pacing across successive groups of ten. Introduce drawing, elevation, c
 
 ## Design basis
 
-The pasted Phase 1 specification and the designer's 1917 × 877 gameplay image were available. That image was opened visually, including the rider, outline and button proportions, flag, portals, hatching, backdrop and completed underpass. Its logical scene spans roughly x = 179 through 1738 on that screen. The current renderer draws interacting objects over the approved WebP art. Play starts with no ink.
+The Phase 1 specification and the designer's 1917 × 877 gameplay image were available. That image was opened visually, including the rider, outline and button proportions, flag, portals, hatching, backdrop and completed underpass. Its logical scene spans roughly x = 179 through 1738 on that screen. The current renderer draws interacting objects over the approved WebP art. Play starts with an empty drawing.
 
-The local `design-brief/` directory was absent. There was no `START-HERE.md`, `GAME-DESIGN.md`, `TESTS-AND-ROADMAP.md`, `level-01-reference.json`, separate rider or UI artwork, disabled-button example, photographs 06–08 or original font package to inspect. Do not assume their exact contents. Coordinates and tests were reconstructed from the supplied image and written brief. The fonts are local Fontsource Latin 700 variants under OFL. The logo is custom vector lettering. The solid slate Ride fill makes availability obvious. An undo arrow appears after editing.
+The original `design-brief/` directory was absent. There was no `START-HERE.md`, `GAME-DESIGN.md`, `TESTS-AND-ROADMAP.md`, `level-01-reference.json`, separate rider or UI artwork, disabled-button example, photographs 06–08 or original font package to inspect. Do not assume their exact contents. Coordinates and tests were reconstructed from the supplied image and written brief. The fonts are local Fontsource Latin 700 variants under OFL. The logo is custom vector lettering. The solid slate Ride fill makes availability obvious. An undo arrow appears after editing.
 
 **Important visual and physical distinction.** The drawn example dips to approximately y = 491 in logical space. The first block ends at y = 408, leaving about 83 pixels. The uncompressed cyclist needs about 98 pixels upright, plus room for pitch, wheel travel and the exit slope. The close trace can be ridden and hits the helmet. A deeper trace at y = 533 completed the level. Avoid shrinking the helmet or silently moving a player's road to make a screenshot trace win.
 
@@ -185,12 +265,6 @@ The first visit allows drawing or riding immediately. On repeat attempts, `Game.
 
 Ground contact normals determine drive direction and limited pitch assist. Airborne motion has gravity and free rotation. Wheels rotate from physical friction. Exact joins use neighboring vertices to reduce duplicate contact normals. World updates use a bounded accumulator with interpolation.
 
-## Later release checks
+## Continue with a new assistant
 
-1. Open the game with `npm run dev` or use the existing local server. Use `/?preview=3` for the original underpass, ramp and shortcut checks.
-2. Read [Phase 1 QA](PHASE_1_QA.md). Reserve physical iOS and Android checks for release testing. Portrait is outside the landscape target. Desktop Chrome and Edge do not cover Safari or Firefox.
-3. If the private brief becomes available, compare its coordinates and artwork with the measured layout. Keep private inputs outside `public/`, runtime imports and Git.
-
-## Continue in a new Codex chat
-
-Check Git status first and preserve all local work, including untracked source. Preserve the approved template set and custom levels. Keep reports in chat and verification focused on requested checks.
+Resume Sketch a Ride. Read PROJECT_HANDOVER.md first. Inspect the current branch, commit and working tree without editing anything. Tell me which version I have, how to run it, what remains for CrazyGames Basic Launch and which items are still unverified. Preserve existing work. Wait for my next task before making changes, pushing or submitting.
